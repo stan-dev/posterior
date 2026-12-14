@@ -148,7 +148,8 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Paul-Christian Bürkner <paul.buerkner@gmail.com>
+**Maintainer**: Florence Bockting <florence.bockting@gmail.com>
+\[contributor\]
 
 Authors:
 
@@ -175,5 +176,3 @@ Other contributors:
 - Noa Kallioinen \[contributor\]
 
 - Teemu Säilynoja \[contributor\]
-
-- Florence Bockting \[contributor\]

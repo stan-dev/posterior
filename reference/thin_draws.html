@@ -62,7 +62,7 @@ the chains."><meta property="og:image" content="https://mc-stan.org/posterior/lo
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Thin <code>draws</code> objects</h1>
-      <small class="dont-index">Source: <a href="https://github.com/stan-dev/posterior/blob/v1.8.1/R/thin_draws.R" class="external-link"><code>R/thin_draws.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/stan-dev/posterior/blob/master/R/thin_draws.R" class="external-link"><code>R/thin_draws.R</code></a></small>
       <div class="d-none name"><code>thin_draws.Rd</code></div>
     </div>
 
@@ -93,14 +93,12 @@ is defined.</p></dd>
 
 <dt id="arg-thin">thin<a class="anchor" aria-label="anchor" href="#arg-thin"></a></dt>
 <dd><p>(positive numeric) The period for selecting draws. Must
-be between 1 and the number of iterations. If the value is not an
-integer, the draws will be selected such that the number of draws
-returned is equal to round(ndraws(x) / thin). Intervals between
-selected draws will be either ceiling(thin) or floor(thin), such
-that the average interval will be close to the thin value. If
-<code>NULL</code>, it will be automatically calculated based on bulk and
-tail effective sample size as suggested by Säilynoja et
-al. (2022).</p></dd>
+be real value between 1 and the number of iterations. The number of draws
+returned is equal to <code>nchains * (floor((niterations - 1) / thin) + 1)</code>.
+Intervals between selected draws will be either ceiling(thin) or
+floor(thin), such that the average interval will be close to the thin
+value. If <code>NULL</code>, it will be automatically calculated based on bulk and
+tail effective sample size as suggested by Säilynoja et al. (2022).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -136,7 +134,7 @@ goodness-of-fit evaluation and multiple sample comparison.
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Paul-Christian Bürkner, Jonah Gabry, Matthew Kay, Aki Vehtari.</p>
+  <p>Developed by Paul-Christian Bürkner, Jonah Gabry, Matthew Kay, Aki Vehtari, Florence Bockting.</p>
 </div>
 
 <div class="pkgdown-footer-right">

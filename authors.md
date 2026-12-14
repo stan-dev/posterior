@@ -2,7 +2,7 @@
 
 ## Authors
 
-- **Paul-Christian Bürkner**. Author, maintainer.
+- **Paul-Christian Bürkner**. Author.
 
 - **Jonah Gabry**. Author.
 
@@ -24,12 +24,12 @@
 
 - **Teemu Säilynoja**. Contributor.
 
-- **Florence Bockting**. Contributor.
+- **Florence Bockting**. Contributor, maintainer.
 
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/stan-dev/posterior/blob/v1.8.1/inst/CITATION)
+[`inst/CITATION`](https://github.com/stan-dev/posterior/blob/master/inst/CITATION)
 
 Bürkner P, Gabry J, Kay M, Vehtari A (2026). “posterior: Tools for
 Working with Posterior Distributions.” R package version 1.8.1,
