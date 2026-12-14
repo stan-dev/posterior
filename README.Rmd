@@ -50,6 +50,13 @@ If you are new to **posterior** we recommend starting with these vignettes:
 an introduction to the package and its main functionality 
 * [*rvar: The Random Variable Datatype*](https://mc-stan.org/posterior/articles/rvar.html): 
 an overview of the new random variable datatype
+* [*Pareto-khat diagnostics*](https://mc-stan.org/posterior/articles/pareto_diagnostics.html):
+an overview of the Pareto-k diagnostics and Pareto smoothing
+
+**Contents:**
+[Installation](#installation) · [Examples](#examples) ·
+[Contributing](#contributing-to-posterior) · [Citing](#citing-posterior) ·
+[References](#references) · [Licensing](#licensing)
 
 ### Installation
 
@@ -260,51 +267,28 @@ underappreciated contribution to scientific progress. Thus, whenever you are
 using open source software (or software in general), please make sure to cite it
 appropriately so that developers get credit for their work.
 
-When using **posterior**, please cite it as follows:
+Please cite the software version you used and the JOSS paper:
 
-* Bürkner P. C., Gabry J., Kay M., & Vehtari A. (2020). “posterior: Tools for
-Working with Posterior Distributions.” R package version XXX, <URL:
-https://mc-stan.org/posterior/>.
-  
-When using the MCMC convergence diagnostics `rhat`, `ess_bulk`, `ess_tail`,
-`ess_median`, `ess_quantile`, `mcse_median`, or `mcse_quantile`
-please also cite
+```{r citation, echo=FALSE, results="asis"}
+cits <- format(citation("posterior")[1:2], style = "md")
+cat(paste("*", gsub("\\s*\\n\\s*", " ", cits)), sep = "\n\n")
+```
 
-* Vehtari A., Gelman A., Simpson D., Carpenter B., & Bürkner P. C. (2021).
-Rank-normalization, folding, and localization: An improved Rhat for assessing
-convergence of MCMC (with discussion). *Bayesian Analysis*. 16(2), 667–718.
-doi.org/10.1214/20-BA1221
+If you use the functions below, please also cite the paper for the method:
 
-When using the MCMC convergence diagnostic `rhat_nested`
-please also cite
+| Functions | Paper |
+| :-- | :-- |
+| `rhat`, `ess_bulk`, `ess_tail`, `ess_median`, `ess_quantile`, `mcse_median`, `mcse_quantile` | [Vehtari et al. (2021)](https://doi.org/10.1214/20-BA1221) |
+| `rhat_nested` | [Margossian et al. (2025)](https://doi.org/10.1214/24-BA1453) |
+| `rstar` | [Lambert & Vehtari (2022)](https://doi.org/10.1214/20-BA1252) |
+| `pareto_khat`, `pareto_min_ss`, `pareto_convergence_rate`, `pareto_khat_threshold`, `pareto_diags`, `pareto_smooth` | [Vehtari et al. (2024)](https://jmlr.org/papers/v25/19-556.html) |
 
-* Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L.,
-  Vehtari, A., and Gelman, A. (2025).
-  Nested $\widehat{R}$: Assessing the convergence of Markov chain
-  Monte Carlo when running many short chains. *Bayesian Analysis*,
-  20(4):1587-1614. doi:10.1214/24-BA1453. 
-
-When using the MCMC convergence diagnostic `rstar`
-please also cite
-
-* Lambert, B. and Vehtari, A. (2022). $R^*$: A robust MCMC convergence
-  diagnostic with uncertainty using decision tree classifiers.
-  *Bayesian Analysis*, 17(2):353-379.
-  doi:10.1214/20-BA1252
-
-When using the Pareto-k diagnostics `pareto_khat`, `pareto_min_ss`,
-`pareto_convergence_rate`, `khat_threshold` or `pareto_diags`, or
-Pareto smoothing `pareto_smooth` please also cite
-
-* Vehtari, A., Simpson, D., Gelman, A., Yao, Y., and Gabry, J. (2024).
-Pareto smoothed importance sampling.
-*Journal of Machine Learning Research*, 25(72):1-58.
-
-The same information can be obtained by running `citation("posterior")`.
+The full references are listed under [References](#references).
+Run `citation("posterior")` to get them in BibTeX format.
 
 ### References
 
-Gelman A., Carlin J. B., Stern H. S., David B. Dunson D. B., Aki Vehtari A.,
+Gelman A., Carlin J. B., Stern H. S., Dunson D. B., Vehtari A.,
 & Rubin D. B. (2013). *Bayesian Data Analysis, Third Edition*. Chapman and
 Hall/CRC.
 
@@ -322,11 +306,12 @@ Monte Carlo when running many short chains. *Bayesian Analysis*,
 Vehtari A., Gelman A., Simpson D., Carpenter B., & Bürkner P. C. (2021).
 Rank-normalization, folding, and localization: An improved Rhat for assessing
 convergence of MCMC (with discussion). *Bayesian Analysis*. 16(2), 667–718.
-doi.org/10.1214/20-BA1221
+doi:10.1214/20-BA1221
 
 Vehtari, A., Simpson, D., Gelman, A., Yao, Y., and Gabry, J. (2024).
 Pareto smoothed importance sampling.
 *Journal of Machine Learning Research*, 25(72):1-58.
+<https://jmlr.org/papers/v25/19-556.html>
 
 ### Licensing
 

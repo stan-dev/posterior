@@ -35,6 +35,13 @@ vignettes:
 - [*rvar: The Random Variable
   Datatype*](https://mc-stan.org/posterior/articles/rvar.html): an
   overview of the new random variable datatype
+- [*Pareto-khat
+  diagnostics*](https://mc-stan.org/posterior/articles/pareto_diagnostics.html):
+  an overview of the Pareto-k diagnostics and Pareto smoothing
+
+**Contents:** [Installation](#installation) · [Examples](#examples) ·
+[Contributing](#contributing-to-posterior) · [Citing](#citing-posterior)
+· [References](#references) · [Licensing](#licensing)
 
 ### Installation
 
@@ -59,7 +66,7 @@ package*](https://mc-stan.org/posterior/articles/posterior.html).
 
 ``` r
 library("posterior")
-#> This is posterior version 1.6.1
+#> This is posterior version 1.8.1
 #> 
 #> Attaching package: 'posterior'
 #> The following objects are masked from 'package:stats':
@@ -298,11 +305,11 @@ print(x4)
 #> # A draws_matrix: 5 iterations, 1 chains, and 3 variables
 #>     variable
 #> draw alpha beta theta
-#>    1 -0.14    1 2.080
-#>    2  0.13    1 1.077
-#>    3  0.71    1 0.037
-#>    4 -0.99    1 1.447
-#>    5 -1.39    1 1.031
+#>    1 -1.55    1  4.24
+#>    2  0.66    1  6.59
+#>    3 -0.18    1  3.32
+#>    4 -1.86    1  0.48
+#>    5 -0.63    1  1.39
 ```
 
 Or, we can bind `x1` and `x2` together along the `'draw'` dimension:
@@ -313,16 +320,16 @@ print(x5)
 #> # A draws_matrix: 10 iterations, 1 chains, and 2 variables
 #>     variable
 #> draw  alpha beta
-#>   1  -0.140    1
-#>   2   0.132    1
-#>   3   0.705    1
-#>   4  -0.990    1
-#>   5  -1.394    1
-#>   6  -2.889    2
-#>   7  -0.072    2
-#>   8  -0.051    2
-#>   9  -1.983    2
-#>   10 -0.204    2
+#>   1  -1.550    1
+#>   2   0.662    1
+#>   3  -0.175    1
+#>   4  -1.858    1
+#>   5  -0.629    1
+#>   6   0.271    2
+#>   7  -0.605    2
+#>   8   0.044    2
+#>   9  -0.731    2
+#>   10 -0.183    2
 ```
 
 As with all **posterior** methods, `bind_draws` can be used with all
@@ -341,27 +348,27 @@ x <- as_draws_matrix(x)
 print(x)
 #> # A draws_matrix: 10 iterations, 1 chains, and 5 variables
 #>     variable
-#> draw     V1     V2     V3      V4     V5
-#>   1   1.477 -1.804 -0.979  0.4196  0.046
-#>   2   0.081 -0.695 -1.275 -1.2993  0.407
-#>   3   1.384 -0.963  0.465  0.9283 -0.101
-#>   4  -0.852  1.574  1.118 -0.2389  0.067
-#>   5  -0.515  0.017 -1.651  0.0054 -1.756
-#>   6   0.308 -1.376  1.099 -0.6325 -0.437
-#>   7  -0.818  0.703 -0.027 -0.9165  0.706
-#>   8  -0.415 -0.232 -1.818 -1.6000 -0.551
-#>   9   2.599  0.958  0.522  0.5579  1.159
-#>   10 -1.070  1.259 -0.475  1.2223 -0.963
+#> draw    V1     V2     V3     V4    V5
+#>   1  -0.56 -1.216  0.608 -0.015  2.49
+#>   2  -0.32 -0.524 -0.126 -0.289  1.44
+#>   3  -1.49 -0.154 -0.279 -1.172 -0.12
+#>   4   1.90 -0.769  1.690 -0.842  0.42
+#>   5  -2.13 -1.026 -1.953 -0.085  1.08
+#>   6   0.61  1.619  0.404  0.875  0.85
+#>   7   0.41  0.025  0.229  0.261 -1.29
+#>   8  -0.60  0.062 -0.725 -1.193  1.50
+#>   9   0.20  0.878 -0.066  0.831  0.95
+#>   10 -1.34  0.792  0.714 -1.066  0.27
 
 summarise_draws(x, "mean", "sd", "median", "mad")
 #> # A tibble: 5 × 5
 #>   variable    mean    sd  median   mad
 #>   <chr>      <dbl> <dbl>   <dbl> <dbl>
-#> 1 V1        0.218  1.22  -0.167  0.990
-#> 2 V2       -0.0558 1.16  -0.108  1.42 
-#> 3 V3       -0.302  1.10  -0.251  1.33 
-#> 4 V4       -0.155  0.951 -0.117  1.09 
-#> 5 V5       -0.142  0.839 -0.0273 0.710
+#> 1 V1       -0.332  1.17  -0.437  1.29 
+#> 2 V2       -0.0314 0.909 -0.0643 1.16 
+#> 3 V3        0.0496 0.964  0.0815 0.657
+#> 4 V4       -0.269  0.784 -0.187  1.14 
+#> 5 V5        0.759  1.03   0.900  0.846
 ```
 
 Instead of `as_draws_matrix()` we also could have just used
@@ -374,23 +381,23 @@ could be stored in base R 3-D array object, which can also be converted
 to a draws object:
 
 ``` r
-x <- array(data=rnorm(200), dim=c(10, 2, 5))
+x <- array(data = rnorm(200), dim = c(10, 2, 5))
 x <- as_draws_matrix(x)
-variables(x) <-  paste0("V", 1:5)
+variables(x) <- paste0("V", 1:5)
 print(x)
 #> # A draws_matrix: 10 iterations, 2 chains, and 5 variables
 #>     variable
-#> draw     V1    V2    V3      V4    V5
-#>   1   0.288 -1.61 -0.36 -0.5534  0.58
-#>   2   0.267  0.05 -1.41 -2.2698  1.90
-#>   3   1.051  1.78  1.00 -1.1469  0.40
-#>   4   0.679  1.57  0.38 -0.3360  0.98
-#>   5  -1.952 -1.18 -0.29  0.0928 -1.09
-#>   6  -0.380 -1.48 -0.88  0.3971  1.19
-#>   7   0.398 -1.86 -0.77 -0.1377 -0.21
-#>   8   0.023  1.97 -1.66 -0.5317 -0.21
-#>   9   0.380  0.15 -1.91  0.2331  0.49
-#>   10 -0.653  0.53  0.24 -0.0038  0.26
+#> draw     V1     V2    V3     V4     V5
+#>   1  -0.720  0.019  1.52 -0.091  1.775
+#>   2  -0.933 -1.200 -0.77 -0.239  0.979
+#>   3  -1.377 -0.230  0.66  1.051  0.385
+#>   4  -0.193 -0.301 -2.17 -1.374 -0.137
+#>   5  -0.106 -0.464 -0.88  1.332  0.745
+#>   6  -1.748  0.736 -0.87 -0.536 -1.124
+#>   7  -0.231 -0.944  0.39  2.679 -0.530
+#>   8   0.074 -0.451 -1.26 -0.294  0.073
+#>   9   1.412  2.234  1.43  2.165 -0.034
+#>   10 -0.459  0.472  1.45 -0.039 -0.478
 #> # ... with 10 more draws
 ```
 
@@ -436,68 +443,53 @@ whenever you are using open source software (or software in general),
 please make sure to cite it appropriately so that developers get credit
 for their work.
 
-When using **posterior**, please cite it as follows:
+Please cite the software version you used and the JOSS paper:
 
-- Bürkner P. C., Gabry J., Kay M., & Vehtari A. (2020). “posterior:
-  Tools for Working with Posterior Distributions.” R package version
-  XXX, \<URL: <https://mc-stan.org/posterior/>\>.
+- Bürkner P, Gabry J, Kay M, Vehtari A (2026). “posterior: Tools for
+  Working with Posterior Distributions.” R package version 1.8.1,
+  <https://mc-stan.org/posterior/>.
 
-When using the MCMC convergence diagnostics `rhat`, `ess_bulk`,
-`ess_tail`, `ess_median`, `ess_quantile`, `mcse_median`, or
-`mcse_quantile` please also cite
+- Bürkner P, Gabry J, Kay M, Vehtari A (2026). “posterior: Tools for
+  Working with Posterior Distributions in R.” *Journal of Open Source
+  Software*, **11**(122), 10526.
+  [doi:10.21105/joss.10526](https://doi.org/10.21105/joss.10526).
 
-- Vehtari A., Gelman A., Simpson D., Carpenter B., & Bürkner P. C.
-  (2021). Rank-normalization, folding, and localization: An improved
-  Rhat for assessing convergence of MCMC (with discussion). *Bayesian
-  Analysis*. 16(2), 667–718. doi.org/10.1214/20-BA1221
+If you use the functions below, please also cite the paper for the
+method:
 
-When using the MCMC convergence diagnostic `rhat_nested` please also
-cite
+| Functions                                                                                                           | Paper                                                            |
+|:--------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------|
+| `rhat`, `ess_bulk`, `ess_tail`, `ess_median`, `ess_quantile`, `mcse_median`, `mcse_quantile`                        | [Vehtari et al. (2021)](https://doi.org/10.1214/20-BA1221)       |
+| `rhat_nested`                                                                                                       | [Margossian et al. (2025)](https://doi.org/10.1214/24-BA1453)    |
+| `rstar`                                                                                                             | [Lambert & Vehtari (2022)](https://doi.org/10.1214/20-BA1252)    |
+| `pareto_khat`, `pareto_min_ss`, `pareto_convergence_rate`, `pareto_khat_threshold`, `pareto_diags`, `pareto_smooth` | [Vehtari et al. (2024)](https://jmlr.org/papers/v25/19-556.html) |
 
-- Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L.,
-  Vehtari, A., and Gelman, A. (2024). Nested $\widehat{R}$: Assessing
-  the convergence of Markov chain Monte Carlo when running many short
-  chains. *Bayesian Analysis*, <doi:10.1214/24-BA1453>.
-
-When using the MCMC convergence diagnostic `rstar` please also cite
-
-- Lambert, B. and Vehtari, A. (2022). $R^*$: A robust MCMC convergence
-  diagnostic with uncertainty using decision tree classifiers. *Bayesian
-  Analysis*, 17(2):353-379. <doi:10.1214/20-BA1252>
-
-When using the Pareto-k diagnostics `pareto_khat`, `pareto_min_ss`,
-`pareto_convergence_rate`, `khat_threshold` or `pareto_diags`, or Pareto
-smoothing `pareto_smooth` please also cite
-
-- Vehtari, A., Simpson, D., Gelman, A., Yao, Y., and Gabry, J. (2024).
-  Pareto smoothed importance sampling. *Journal of Machine Learning
-  Research*, 25(72):1-58.
-
-The same information can be obtained by running `citation("posterior")`.
+The full references are listed under [References](#references). Run
+`citation("posterior")` to get them in BibTeX format.
 
 ### References
 
-Gelman A., Carlin J. B., Stern H. S., David B. Dunson D. B., Aki Vehtari
-A., & Rubin D. B. (2013). *Bayesian Data Analysis, Third Edition*.
-Chapman and Hall/CRC.
+Gelman A., Carlin J. B., Stern H. S., Dunson D. B., Vehtari A., & Rubin
+D. B. (2013). *Bayesian Data Analysis, Third Edition*. Chapman and
+Hall/CRC.
 
 Lambert, B. and Vehtari, A. (2022). $R^*$: A robust MCMC convergence
 diagnostic with uncertainty using decision tree classifiers. *Bayesian
 Analysis*, 17(2):353-379. <doi:10.1214/20-BA1252>
 
 Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L.,
-Vehtari, A., and Gelman, A. (2024). Nested $\widehat{R}$: Assessing the
+Vehtari, A., and Gelman, A. (2025). Nested $\widehat{R}$: Assessing the
 convergence of Markov chain Monte Carlo when running many short chains.
-*Bayesian Analysis*, <doi:10.1214/24-BA1453>.
+*Bayesian Analysis*, 20(4):1587-1614. <doi:10.1214/24-BA1453>.
 
 Vehtari A., Gelman A., Simpson D., Carpenter B., & Bürkner P. C. (2021).
 Rank-normalization, folding, and localization: An improved Rhat for
 assessing convergence of MCMC (with discussion). *Bayesian Analysis*.
-16(2), 667–718. doi.org/10.1214/20-BA1221
+16(2), 667–718. <doi:10.1214/20-BA1221>
 
 Vehtari, A., Simpson, D., Gelman, A., Yao, Y., and Gabry, J. (2024).
 Pareto smoothed importance sampling. *Journal of Machine Learning
-Research*, 25(72):1-58.
+Research*, 25(72):1-58. <https://jmlr.org/papers/v25/19-556.html>
 
 ### Licensing
 
