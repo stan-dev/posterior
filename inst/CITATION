@@ -14,6 +14,18 @@ bibentry(bibtype = "Misc",
 )
 
 bibentry(bibtype = "Article",
+         title = "posterior: Tools for Working with Posterior Distributions in R",
+         author = authors,
+         journal = "Journal of Open Source Software",
+         year = "2026",
+         volume = "11",
+         number = "122",
+         pages = "10526",
+         doi = "10.21105/joss.10526",
+         header = "To cite the posterior JOSS paper:"
+)
+
+bibentry(bibtype = "Article",
          title = "Rank-normalization, folding, and localization: An improved Rhat
 for assessing convergence of MCMC (with discussion)",
          author = c(person("Aki", "Vehtari"),
@@ -26,6 +38,7 @@ for assessing convergence of MCMC (with discussion)",
          volume = "16",
          number = "2",
          pages = "667-718",
+         doi = "10.1214/20-BA1221",
          header = "To cite the MCMC convergence diagnostics (`rhat`, `ess_bulk`, `ess_tail`,
  `ess_median`, `ess_quantile`, `mcse_median`, and `mcse_quantile`):"
 )
@@ -42,9 +55,12 @@ bibentry(
     person("Andrew", "Gelman")
   ),
   journal = "Bayesian Analysis",
-  year = 2024,
+  year = 2025,
+  volume = 20,
+  number = 4,
+  pages = "1587-1614",
   doi = "10.1214/24-BA1453",
-  header = "To cite MCMC convergence diagnostic `nested_rhat`:"
+  header = "To cite MCMC convergence diagnostic `rhat_nested`:"
 )
 
 bibentry(
@@ -78,6 +94,7 @@ bibentry(
   volume = 25,
   number = 72,
   pages = "1-58",
+  url = "https://jmlr.org/papers/v25/19-556.html",
   header = "To cite Pareto-k diagnostics and Pareto smoothing (`pareto_khat`, `pareto_min_ss`,
 `pareto_convergence_rate`, `khat_threshold`, `pareto_diags`, and
 `pareto_smooth`):"
