@@ -36,25 +36,6 @@ authors:
 - family-names: Vehtari
   given-names: Aki
   email: Aki.Vehtari@aalto.fi
-preferred-citation:
-  type: generic
-  title: 'posterior: Tools for Working with Posterior Distributions'
-  authors:
-  - family-names: Bürkner
-    given-names: Paul-Christian
-    email: paul.buerkner@gmail.com
-  - family-names: Gabry
-    given-names: Jonah
-    email: jgabry@gmail.com
-  - family-names: Kay
-    given-names: Matthew
-    email: mjskay@northwestern.edu
-  - family-names: Vehtari
-    given-names: Aki
-    email: Aki.Vehtari@aalto.fi
-  year: '2026'
-  notes: R package version 1.8.1
-  url: https://mc-stan.org/posterior/
 repository: https://CRAN.R-project.org/package=posterior
 repository-code: https://github.com/stan-dev/posterior
 url: https://mc-stan.org/posterior/
