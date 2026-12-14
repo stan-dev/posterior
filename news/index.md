@@ -2,6 +2,8 @@
 
 ## posterior 1.8.1
 
+CRAN release: 2026-11-26
+
 - Fix minor issues arising in CRAN checks on R devel.
 
 ## posterior 1.8.0
