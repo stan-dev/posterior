@@ -127,7 +127,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Florence Bockting \email{florence.bockting@gmail.com}
+\strong{Maintainer}: Florence Bockting \email{florence.bockting@gmail.com} [contributor]
 
 Authors:
 \itemize{

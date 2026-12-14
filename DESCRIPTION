@@ -13,7 +13,7 @@ Authors@R: c(person("Paul-Christian", "Bürkner", email = "paul.buerkner@gmail.c
              person("Jacob", "Socolar", role = c("ctb")),
              person("Noa", "Kallioinen", role = c("ctb")),
              person("Teemu", "Säilynoja", role = c("ctb")),
-             person("Florence", "Bockting", email = "florence.bockting@gmail.com", role = c("cre")))
+             person("Florence", "Bockting", email = "florence.bockting@gmail.com", role = c("ctb","cre")))
 Description: Provides useful tools for both users and developers of 
   Bayesian modeling software, focusing on manipulating, summarizing, 
   and diagnosing the output of Bayesian models.
