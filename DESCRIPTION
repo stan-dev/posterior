@@ -2,7 +2,7 @@ Package: posterior
 Title: Tools for Working with Posterior Distributions
 Version: 1.8.1
 Date: 2026-11-26
-Authors@R: c(person("Paul-Christian", "Bürkner", email = "paul.buerkner@gmail.com", role = c("aut", "cre")),
+Authors@R: c(person("Paul-Christian", "Bürkner", email = "paul.buerkner@gmail.com", role = c("aut")),
              person("Jonah", "Gabry", email = "jgabry@gmail.com", role = c("aut")),
              person("Matthew", "Kay", email = "mjskay@northwestern.edu", role = c("aut")),
              person("Aki", "Vehtari", email = "Aki.Vehtari@aalto.fi", role = c("aut")),
@@ -13,7 +13,7 @@ Authors@R: c(person("Paul-Christian", "Bürkner", email = "paul.buerkner@gmail.c
              person("Jacob", "Socolar", role = c("ctb")),
              person("Noa", "Kallioinen", role = c("ctb")),
              person("Teemu", "Säilynoja", role = c("ctb")),
-             person("Florence", "Bockting", role = c("ctb")))
+             person("Florence", "Bockting", email = "florence.bockting@gmail.com", role = c("cre")))
 Description: Provides useful tools for both users and developers of 
   Bayesian modeling software, focusing on manipulating, summarizing, 
   and diagnosing the output of Bayesian models.
