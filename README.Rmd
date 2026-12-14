@@ -279,10 +279,10 @@ When using the MCMC convergence diagnostic `rhat_nested`
 please also cite
 
 * Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L.,
-  Vehtari, A., and Gelman, A. (2024).
+  Vehtari, A., and Gelman, A. (2025).
   Nested $\widehat{R}$: Assessing the convergence of Markov chain
   Monte Carlo when running many short chains. *Bayesian Analysis*,
-  doi:10.1214/24-BA1453. 
+  20(4):1587-1614. doi:10.1214/24-BA1453. 
 
 When using the MCMC convergence diagnostic `rstar`
 please also cite
@@ -314,10 +314,10 @@ diagnostic with uncertainty using decision tree classifiers.
 doi:10.1214/20-BA1252
 
 Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L.,
-Vehtari, A., and Gelman, A. (2024).
+Vehtari, A., and Gelman, A. (2025).
 Nested $\widehat{R}$: Assessing the convergence of Markov chain
 Monte Carlo when running many short chains. *Bayesian Analysis*,
-doi:10.1214/24-BA1453.
+20(4):1587-1614. doi:10.1214/24-BA1453.
   
 Vehtari A., Gelman A., Simpson D., Carpenter B., & Bürkner P. C. (2021).
 Rank-normalization, folding, and localization: An improved Rhat for assessing

@@ -1,0 +1,168 @@
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
+# See also: https://docs.ropensci.org/cffr/
+# ------------------------------------------------
+ 
+cff-version: 1.2.0
+message: If you use posterior, please cite the software version you used and the JOSS
+  paper (see references).
+type: software
+license: BSD-3-Clause
+title: 'posterior: Tools for Working with Posterior Distributions'
+version: 1.8.1
+identifiers:
+- type: doi
+  value: 10.32614/CRAN.package.posterior
+- type: url
+  value: https://discourse.mc-stan.org/
+abstract: 'Provides useful tools for both users and developers of Bayesian modeling
+  software, focusing on manipulating, summarizing, and diagnosing the output of Bayesian
+  models. The primary goals of the package are to: (a) Efficiently convert between
+  many different useful formats of draws (samples) from posterior or prior distributions.
+  (b) Provide consistent methods for operations commonly performed on draws, for example,
+  subsetting, binding, or mutating draws. (c) Provide various summaries of draws in
+  convenient formats. (d) Provide lightweight implementations of state of the art
+  posterior inference diagnostics. References: Vehtari et al. (2021) <https://doi.org/10.1214/20-BA1221>.'
+authors:
+- family-names: Bürkner
+  given-names: Paul-Christian
+  email: paul.buerkner@gmail.com
+- family-names: Gabry
+  given-names: Jonah
+  email: jgabry@gmail.com
+- family-names: Kay
+  given-names: Matthew
+  email: mjskay@northwestern.edu
+- family-names: Vehtari
+  given-names: Aki
+  email: Aki.Vehtari@aalto.fi
+preferred-citation:
+  type: generic
+  title: 'posterior: Tools for Working with Posterior Distributions'
+  authors:
+  - family-names: Bürkner
+    given-names: Paul-Christian
+    email: paul.buerkner@gmail.com
+  - family-names: Gabry
+    given-names: Jonah
+    email: jgabry@gmail.com
+  - family-names: Kay
+    given-names: Matthew
+    email: mjskay@northwestern.edu
+  - family-names: Vehtari
+    given-names: Aki
+    email: Aki.Vehtari@aalto.fi
+  year: '2026'
+  notes: R package version 1.8.1
+  url: https://mc-stan.org/posterior/
+repository: https://CRAN.R-project.org/package=posterior
+repository-code: https://github.com/stan-dev/posterior
+url: https://mc-stan.org/posterior/
+date-released: '2026-11-26'
+contact:
+- family-names: Bürkner
+  given-names: Paul-Christian
+  email: paul.buerkner@gmail.com
+keywords:
+- bayes
+- bayesian
+- mcmc
+- r-package
+references:
+- type: article
+  title: 'posterior: Tools for Working with Posterior Distributions in R'
+  authors:
+  - family-names: Bürkner
+    given-names: Paul-Christian
+    email: paul.buerkner@gmail.com
+  - family-names: Gabry
+    given-names: Jonah
+    email: jgabry@gmail.com
+  - family-names: Kay
+    given-names: Matthew
+    email: mjskay@northwestern.edu
+  - family-names: Vehtari
+    given-names: Aki
+    email: Aki.Vehtari@aalto.fi
+  journal: Journal of Open Source Software
+  year: '2026'
+  volume: '11'
+  issue: '122'
+  doi: 10.21105/joss.10526
+  start: '10526'
+- type: article
+  title: 'Rank-normalization, folding, and localization: An improved Rhat for assessing
+    convergence of MCMC (with discussion)'
+  authors:
+  - family-names: Vehtari
+    given-names: Aki
+  - family-names: Gelman
+    given-names: Andrew
+  - family-names: Simpson
+    given-names: Daniel
+  - family-names: Carpenter
+    given-names: Bob
+  - family-names: Bürkner
+    given-names: Paul-Christian
+  journal: Bayesian Analysis
+  year: '2021'
+  volume: '16'
+  issue: '2'
+  doi: 10.1214/20-BA1221
+  start: 667-718
+- type: article
+  title: 'Nested Rhat: Assessing the convergence of Markov chain Monte Carlo when
+    running many short chains'
+  authors:
+  - family-names: Margossian
+    given-names: Charles C.
+  - family-names: Hoffman
+    given-names: Matthew D.
+  - family-names: Sountsov
+    given-names: Pavel
+  - family-names: Riou-Durand
+    given-names: Lionel
+  - family-names: Vehtari
+    given-names: Aki
+  - family-names: Gelman
+    given-names: Andrew
+  journal: Bayesian Analysis
+  year: '2025'
+  volume: '20'
+  issue: '4'
+  doi: 10.1214/24-BA1453
+  start: 1587-1614
+- type: article
+  title: 'Rstar: A robust MCMC convergence diagnostic with uncertainty using decision
+    tree classifiers'
+  authors:
+  - family-names: Lambert
+    given-names: Ben
+  - family-names: Vehtari
+    given-names: Aki
+  journal: Bayesian Analysis
+  year: '2022'
+  volume: '17'
+  issue: '2'
+  doi: 10.1214/20-BA1252
+  start: 353-379
+- type: article
+  title: Pareto smoothed importance sampling
+  authors:
+  - family-names: Vehtari
+    given-names: Aki
+  - family-names: Simpson
+    given-names: Daniel
+  - family-names: Gelman
+    given-names: Andrew
+  - family-names: Yao
+    given-names: Yuling
+  - family-names: Gabry
+    given-names: Jonah
+  journal: Journal of Machine Learning Research
+  year: '2024'
+  volume: '25'
+  issue: '72'
+  url: https://jmlr.org/papers/v25/19-556.html
+  start: 1-58
+
