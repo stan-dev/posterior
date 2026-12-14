@@ -37,7 +37,7 @@ jobs:
 
       - name: Create or update sticky PR comment
         id: comment
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ github.token }}
           number_force: ${{ steps.pr.outputs.number }}
