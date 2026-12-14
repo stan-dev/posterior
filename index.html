@@ -110,7 +110,21 @@
 <a href="https://mc-stan.org/posterior/articles/posterior.html"><em>The posterior R package</em></a>: an introduction to the package and its main functionality</li>
 <li>
 <a href="https://mc-stan.org/posterior/articles/rvar.html"><em>rvar: The Random Variable Datatype</em></a>: an overview of the new random variable datatype</li>
+<li>
+<a href="https://mc-stan.org/posterior/articles/pareto_diagnostics.html"><em>Pareto-khat diagnostics</em></a>: an overview of the Pareto-k diagnostics and Pareto smoothing</li>
 </ul>
+<div class="section level3">
+<h3 id="contents">Contents<a class="anchor" aria-label="anchor" href="#contents"></a>
+</h3>
+<ul>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#examples">Examples</a></li>
+<li><a href="#contributing-to-posterior">Contributing to posterior</a></li>
+<li><a href="#citing-posterior">Citing posterior</a></li>
+<li><a href="#references">References</a></li>
+<li><a href="#licensing">Licensing</a></li>
+</ul>
+</div>
 <div class="section level3">
 <h3 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h3>
@@ -128,7 +142,7 @@
 <p>Here we offer a few examples of using the package. For a more detailed overview see the vignette <a href="https://mc-stan.org/posterior/articles/posterior.html"><em>The posterior R package</em></a>.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://mc-stan.org/posterior/">"posterior"</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; This is posterior version 1.6.1</span></span>
+<span><span class="co">#&gt; This is posterior version 1.8.1</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Attaching package: 'posterior'</span></span>
 <span><span class="co">#&gt; The following objects are masked from 'package:stats':</span></span>
@@ -301,28 +315,28 @@
 <span><span class="co">#&gt; # A draws_matrix: 5 iterations, 1 chains, and 3 variables</span></span>
 <span><span class="co">#&gt;     variable</span></span>
 <span><span class="co">#&gt; draw alpha beta theta</span></span>
-<span><span class="co">#&gt;    1 -0.14    1 2.080</span></span>
-<span><span class="co">#&gt;    2  0.13    1 1.077</span></span>
-<span><span class="co">#&gt;    3  0.71    1 0.037</span></span>
-<span><span class="co">#&gt;    4 -0.99    1 1.447</span></span>
-<span><span class="co">#&gt;    5 -1.39    1 1.031</span></span></code></pre></div>
+<span><span class="co">#&gt;    1  1.53    1  0.62</span></span>
+<span><span class="co">#&gt;    2  0.38    1  0.89</span></span>
+<span><span class="co">#&gt;    3 -1.15    1  0.30</span></span>
+<span><span class="co">#&gt;    4  0.89    1  1.83</span></span>
+<span><span class="co">#&gt;    5 -1.37    1  1.69</span></span></code></pre></div>
 <p>Or, we can bind <code>x1</code> and <code>x2</code> together along the <code>'draw'</code> dimension:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x5</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bind_draws.html">bind_draws</a></span><span class="op">(</span><span class="va">x1</span>, <span class="va">x2</span>, along <span class="op">=</span> <span class="st">"draw"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x5</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A draws_matrix: 10 iterations, 1 chains, and 2 variables</span></span>
 <span><span class="co">#&gt;     variable</span></span>
-<span><span class="co">#&gt; draw  alpha beta</span></span>
-<span><span class="co">#&gt;   1  -0.140    1</span></span>
-<span><span class="co">#&gt;   2   0.132    1</span></span>
-<span><span class="co">#&gt;   3   0.705    1</span></span>
-<span><span class="co">#&gt;   4  -0.990    1</span></span>
-<span><span class="co">#&gt;   5  -1.394    1</span></span>
-<span><span class="co">#&gt;   6  -2.889    2</span></span>
-<span><span class="co">#&gt;   7  -0.072    2</span></span>
-<span><span class="co">#&gt;   8  -0.051    2</span></span>
-<span><span class="co">#&gt;   9  -1.983    2</span></span>
-<span><span class="co">#&gt;   10 -0.204    2</span></span></code></pre></div>
+<span><span class="co">#&gt; draw alpha beta</span></span>
+<span><span class="co">#&gt;   1   1.53    1</span></span>
+<span><span class="co">#&gt;   2   0.38    1</span></span>
+<span><span class="co">#&gt;   3  -1.15    1</span></span>
+<span><span class="co">#&gt;   4   0.89    1</span></span>
+<span><span class="co">#&gt;   5  -1.37    1</span></span>
+<span><span class="co">#&gt;   6  -0.26    2</span></span>
+<span><span class="co">#&gt;   7  -2.14    2</span></span>
+<span><span class="co">#&gt;   8  -0.45    2</span></span>
+<span><span class="co">#&gt;   9  -1.93    2</span></span>
+<span><span class="co">#&gt;   10 -0.12    2</span></span></code></pre></div>
 <p>As with all <strong>posterior</strong> methods, <code>bind_draws</code> can be used with all draws formats.</p>
 </div>
 <div class="section level4">
@@ -336,47 +350,47 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A draws_matrix: 10 iterations, 1 chains, and 5 variables</span></span>
 <span><span class="co">#&gt;     variable</span></span>
-<span><span class="co">#&gt; draw     V1     V2     V3      V4     V5</span></span>
-<span><span class="co">#&gt;   1   1.477 -1.804 -0.979  0.4196  0.046</span></span>
-<span><span class="co">#&gt;   2   0.081 -0.695 -1.275 -1.2993  0.407</span></span>
-<span><span class="co">#&gt;   3   1.384 -0.963  0.465  0.9283 -0.101</span></span>
-<span><span class="co">#&gt;   4  -0.852  1.574  1.118 -0.2389  0.067</span></span>
-<span><span class="co">#&gt;   5  -0.515  0.017 -1.651  0.0054 -1.756</span></span>
-<span><span class="co">#&gt;   6   0.308 -1.376  1.099 -0.6325 -0.437</span></span>
-<span><span class="co">#&gt;   7  -0.818  0.703 -0.027 -0.9165  0.706</span></span>
-<span><span class="co">#&gt;   8  -0.415 -0.232 -1.818 -1.6000 -0.551</span></span>
-<span><span class="co">#&gt;   9   2.599  0.958  0.522  0.5579  1.159</span></span>
-<span><span class="co">#&gt;   10 -1.070  1.259 -0.475  1.2223 -0.963</span></span>
+<span><span class="co">#&gt; draw    V1     V2    V3     V4    V5</span></span>
+<span><span class="co">#&gt;   1   0.45 -0.516 -1.62  0.676 -0.17</span></span>
+<span><span class="co">#&gt;   2  -0.66 -0.059  1.68 -0.215  0.61</span></span>
+<span><span class="co">#&gt;   3  -1.26 -1.009  0.40 -0.900  0.59</span></span>
+<span><span class="co">#&gt;   4   1.14  0.880 -0.17 -1.587  0.88</span></span>
+<span><span class="co">#&gt;   5   0.70 -0.983 -0.85  0.345  0.55</span></span>
+<span><span class="co">#&gt;   6  -0.26  0.027 -0.74  0.998  1.48</span></span>
+<span><span class="co">#&gt;   7  -0.17 -1.375 -1.55  0.027  0.03</span></span>
+<span><span class="co">#&gt;   8   1.78 -1.063 -1.04  1.103  0.17</span></span>
+<span><span class="co">#&gt;   9  -0.13  0.563  0.70  0.734  1.01</span></span>
+<span><span class="co">#&gt;   10 -0.66 -0.995  1.16 -0.323  1.39</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/draws_summary.html">summarise_draws</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"mean"</span>, <span class="st">"sd"</span>, <span class="st">"median"</span>, <span class="st">"mad"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 5 × 5</span></span>
-<span><span class="co">#&gt;   variable    mean    sd  median   mad</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 V1        0.218  1.22  -0.167  0.990</span></span>
-<span><span class="co">#&gt; 2 V2       -0.0558 1.16  -0.108  1.42 </span></span>
-<span><span class="co">#&gt; 3 V3       -0.302  1.10  -0.251  1.33 </span></span>
-<span><span class="co">#&gt; 4 V4       -0.155  0.951 -0.117  1.09 </span></span>
-<span><span class="co">#&gt; 5 V5       -0.142  0.839 -0.0273 0.710</span></span></code></pre></div>
+<span><span class="co">#&gt;   variable    mean    sd median   mad</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 V1        0.0932 0.921 -0.150 0.824</span></span>
+<span><span class="co">#&gt; 2 V2       -0.453  0.768 -0.749 0.696</span></span>
+<span><span class="co">#&gt; 3 V3       -0.205  1.15  -0.455 1.45 </span></span>
+<span><span class="co">#&gt; 4 V4        0.0859 0.865  0.186 0.784</span></span>
+<span><span class="co">#&gt; 5 V5        0.653  0.548  0.600 0.620</span></span></code></pre></div>
 <p>Instead of <code><a href="reference/draws_matrix.html">as_draws_matrix()</a></code> we also could have just used <code><a href="reference/draws.html">as_draws()</a></code>, which attempts to find the closest available format to the input object. In this case this would result in a <code>draws_matrix</code> object either way.</p>
 <p>The above matrix example contained only one chain. Multi-chain draws could be stored in base R 3-D array object, which can also be converted to a draws object:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></span><span class="op">(</span>data<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span>, dim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span>, dim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/draws_matrix.html">as_draws_matrix</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/variables.html">variables</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">&lt;-</span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"V"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/variables.html">variables</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"V"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A draws_matrix: 10 iterations, 2 chains, and 5 variables</span></span>
 <span><span class="co">#&gt;     variable</span></span>
-<span><span class="co">#&gt; draw     V1    V2    V3      V4    V5</span></span>
-<span><span class="co">#&gt;   1   0.288 -1.61 -0.36 -0.5534  0.58</span></span>
-<span><span class="co">#&gt;   2   0.267  0.05 -1.41 -2.2698  1.90</span></span>
-<span><span class="co">#&gt;   3   1.051  1.78  1.00 -1.1469  0.40</span></span>
-<span><span class="co">#&gt;   4   0.679  1.57  0.38 -0.3360  0.98</span></span>
-<span><span class="co">#&gt;   5  -1.952 -1.18 -0.29  0.0928 -1.09</span></span>
-<span><span class="co">#&gt;   6  -0.380 -1.48 -0.88  0.3971  1.19</span></span>
-<span><span class="co">#&gt;   7   0.398 -1.86 -0.77 -0.1377 -0.21</span></span>
-<span><span class="co">#&gt;   8   0.023  1.97 -1.66 -0.5317 -0.21</span></span>
-<span><span class="co">#&gt;   9   0.380  0.15 -1.91  0.2331  0.49</span></span>
-<span><span class="co">#&gt;   10 -0.653  0.53  0.24 -0.0038  0.26</span></span>
+<span><span class="co">#&gt; draw      V1    V2    V3    V4     V5</span></span>
+<span><span class="co">#&gt;   1  -0.3838 -0.30  0.89 -0.31 -1.277</span></span>
+<span><span class="co">#&gt;   2  -0.0047 -1.29  0.17  0.84 -0.089</span></span>
+<span><span class="co">#&gt;   3  -0.9293 -0.46  0.55 -0.28 -0.301</span></span>
+<span><span class="co">#&gt;   4   0.9161  0.28  1.21 -0.28  1.404</span></span>
+<span><span class="co">#&gt;   5  -0.6903 -0.19 -1.30  0.34  0.191</span></span>
+<span><span class="co">#&gt;   6   0.0755  0.96 -1.37  0.45 -1.598</span></span>
+<span><span class="co">#&gt;   7  -0.8283 -0.87 -1.26  0.17  0.130</span></span>
+<span><span class="co">#&gt;   8  -0.5975 -0.72  1.02 -0.33 -0.084</span></span>
+<span><span class="co">#&gt;   9  -0.2340  2.06  0.87  0.47  0.460</span></span>
+<span><span class="co">#&gt;   10  1.4864  0.12  0.67 -0.20  0.054</span></span>
 <span><span class="co">#&gt; # ... with 10 more draws</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -412,37 +426,54 @@
 <h3 id="citing-posterior">Citing posterior<a class="anchor" aria-label="anchor" href="#citing-posterior"></a>
 </h3>
 <p>Developing and maintaining open source software is an important yet often underappreciated contribution to scientific progress. Thus, whenever you are using open source software (or software in general), please make sure to cite it appropriately so that developers get credit for their work.</p>
-<p>When using <strong>posterior</strong>, please cite it as follows:</p>
+<p>Please cite the software version you used and the JOSS paper:</p>
 <ul>
-<li>Bürkner P. C., Gabry J., Kay M., &amp; Vehtari A. (2020). “posterior: Tools for Working with Posterior Distributions.” R package version XXX, &lt;URL: <a href="https://mc-stan.org/posterior/" class="uri">https://mc-stan.org/posterior/</a>&gt;.</li>
+<li><p>Bürkner P, Gabry J, Kay M, Vehtari A (2026). “posterior: Tools for Working with Posterior Distributions.” R package version 1.8.1, <a href="https://mc-stan.org/posterior/" class="uri">https://mc-stan.org/posterior/</a>.</p></li>
+<li><p>Bürkner P, Gabry J, Kay M, Vehtari A (2026). “posterior: Tools for Working with Posterior Distributions in R.” <em>Journal of Open Source Software</em>, <strong>11</strong>(122), 10526. <a href="https://doi.org/10.21105/joss.10526" class="external-link">doi:10.21105/joss.10526</a>.</p></li>
 </ul>
-<p>When using the MCMC convergence diagnostics <code>rhat</code>, <code>ess_bulk</code>, <code>ess_tail</code>, <code>ess_median</code>, <code>ess_quantile</code>, <code>mcse_median</code>, or <code>mcse_quantile</code> please also cite</p>
-<ul>
-<li>Vehtari A., Gelman A., Simpson D., Carpenter B., &amp; Bürkner P. C. (2021). Rank-normalization, folding, and localization: An improved Rhat for assessing convergence of MCMC (with discussion). <em>Bayesian Analysis</em>. 16(2), 667–718. doi.org/10.1214/20-BA1221</li>
-</ul>
-<p>When using the MCMC convergence diagnostic <code>rhat_nested</code> please also cite</p>
-<ul>
-<li>Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L., Vehtari, A., and Gelman, A. (2024). Nested <span class="math inline">\(\widehat{R}\)</span>: Assessing the convergence of Markov chain Monte Carlo when running many short chains. <em>Bayesian Analysis</em>, <a href="doi:10.1214/24-BA1453" class="uri">doi:10.1214/24-BA1453</a>.</li>
-</ul>
-<p>When using the MCMC convergence diagnostic <code>rstar</code> please also cite</p>
-<ul>
-<li>Lambert, B. and Vehtari, A. (2022). <span class="math inline">\(R^*\)</span>: A robust MCMC convergence diagnostic with uncertainty using decision tree classifiers. <em>Bayesian Analysis</em>, 17(2):353-379. <a href="doi:10.1214/20-BA1252" class="uri">doi:10.1214/20-BA1252</a>
-</li>
-</ul>
-<p>When using the Pareto-k diagnostics <code>pareto_khat</code>, <code>pareto_min_ss</code>, <code>pareto_convergence_rate</code>, <code>khat_threshold</code> or <code>pareto_diags</code>, or Pareto smoothing <code>pareto_smooth</code> please also cite</p>
-<ul>
-<li>Vehtari, A., Simpson, D., Gelman, A., Yao, Y., and Gabry, J. (2024). Pareto smoothed importance sampling. <em>Journal of Machine Learning Research</em>, 25(72):1-58.</li>
-</ul>
-<p>The same information can be obtained by running <code>citation("posterior")</code>.</p>
+<p>If you use the functions below, please also cite the paper for the method:</p>
+<table class="table">
+<colgroup>
+<col width="63%">
+<col width="36%">
+</colgroup>
+<thead><tr>
+<th align="left">Functions</th>
+<th align="left">Paper</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left">
+<code>rhat</code>, <code>ess_bulk</code>, <code>ess_tail</code>, <code>ess_median</code>, <code>ess_quantile</code>, <code>mcse_median</code>, <code>mcse_quantile</code>
+</td>
+<td align="left"><a href="https://doi.org/10.1214/20-BA1221" class="external-link">Vehtari et al. (2021)</a></td>
+</tr>
+<tr>
+<td align="left"><code>rhat_nested</code></td>
+<td align="left"><a href="https://doi.org/10.1214/24-BA1453" class="external-link">Margossian et al. (2025)</a></td>
+</tr>
+<tr>
+<td align="left"><code>rstar</code></td>
+<td align="left"><a href="https://doi.org/10.1214/20-BA1252" class="external-link">Lambert &amp; Vehtari (2022)</a></td>
+</tr>
+<tr>
+<td align="left">
+<code>pareto_khat</code>, <code>pareto_min_ss</code>, <code>pareto_convergence_rate</code>, <code>pareto_khat_threshold</code>, <code>pareto_diags</code>, <code>pareto_smooth</code>
+</td>
+<td align="left"><a href="https://jmlr.org/papers/v25/19-556.html" class="external-link">Vehtari et al. (2024)</a></td>
+</tr>
+</tbody>
+</table>
+<p>The full references are listed under <a href="#references">References</a>. Run <code>citation("posterior")</code> to get them in BibTeX format.</p>
 </div>
 <div class="section level3">
 <h3 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h3>
-<p>Gelman A., Carlin J. B., Stern H. S., David B. Dunson D. B., Aki Vehtari A., &amp; Rubin D. B. (2013). <em>Bayesian Data Analysis, Third Edition</em>. Chapman and Hall/CRC.</p>
+<p>Gelman A., Carlin J. B., Stern H. S., Dunson D. B., Vehtari A., &amp; Rubin D. B. (2013). <em>Bayesian Data Analysis, Third Edition</em>. Chapman and Hall/CRC.</p>
 <p>Lambert, B. and Vehtari, A. (2022). <span class="math inline">\(R^*\)</span>: A robust MCMC convergence diagnostic with uncertainty using decision tree classifiers. <em>Bayesian Analysis</em>, 17(2):353-379. <a href="doi:10.1214/20-BA1252" class="uri">doi:10.1214/20-BA1252</a></p>
-<p>Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L., Vehtari, A., and Gelman, A. (2024). Nested <span class="math inline">\(\widehat{R}\)</span>: Assessing the convergence of Markov chain Monte Carlo when running many short chains. <em>Bayesian Analysis</em>, <a href="doi:10.1214/24-BA1453" class="uri">doi:10.1214/24-BA1453</a>.</p>
-<p>Vehtari A., Gelman A., Simpson D., Carpenter B., &amp; Bürkner P. C. (2021). Rank-normalization, folding, and localization: An improved Rhat for assessing convergence of MCMC (with discussion). <em>Bayesian Analysis</em>. 16(2), 667–718. doi.org/10.1214/20-BA1221</p>
-<p>Vehtari, A., Simpson, D., Gelman, A., Yao, Y., and Gabry, J. (2024). Pareto smoothed importance sampling. <em>Journal of Machine Learning Research</em>, 25(72):1-58.</p>
+<p>Margossian, C. C., Hoffman, M. D., Sountsov, P., Riou-Durand, L., Vehtari, A., and Gelman, A. (2025). Nested <span class="math inline">\(\widehat{R}\)</span>: Assessing the convergence of Markov chain Monte Carlo when running many short chains. <em>Bayesian Analysis</em>, 20(4):1587-1614. <a href="doi:10.1214/24-BA1453" class="uri">doi:10.1214/24-BA1453</a>.</p>
+<p>Vehtari A., Gelman A., Simpson D., Carpenter B., &amp; Bürkner P. C. (2021). Rank-normalization, folding, and localization: An improved Rhat for assessing convergence of MCMC (with discussion). <em>Bayesian Analysis</em>. 16(2), 667–718. <a href="doi:10.1214/20-BA1221" class="uri">doi:10.1214/20-BA1221</a></p>
+<p>Vehtari, A., Simpson, D., Gelman, A., Yao, Y., and Gabry, J. (2024). Pareto smoothed importance sampling. <em>Journal of Machine Learning Research</em>, 25(72):1-58. <a href="https://jmlr.org/papers/v25/19-556.html" class="external-link uri">https://jmlr.org/papers/v25/19-556.html</a></p>
 </div>
 <div class="section level3">
 <h3 id="licensing">Licensing<a class="anchor" aria-label="anchor" href="#licensing"></a>
