@@ -53,10 +53,14 @@ an overview of the new random variable datatype
 * [*Pareto-khat diagnostics*](https://mc-stan.org/posterior/articles/pareto_diagnostics.html):
 an overview of the Pareto-k diagnostics and Pareto smoothing
 
-**Contents:**
-[Installation](#installation) · [Examples](#examples) ·
-[Contributing](#contributing-to-posterior) · [Citing](#citing-posterior) ·
-[References](#references) · [Licensing](#licensing)
+### Contents
+
+* [Installation](#installation)
+* [Examples](#examples)
+* [Contributing to posterior](#contributing-to-posterior)
+* [Citing posterior](#citing-posterior)
+* [References](#references)
+* [Licensing](#licensing)
 
 ### Installation
 

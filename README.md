@@ -39,9 +39,14 @@ vignettes:
   diagnostics*](https://mc-stan.org/posterior/articles/pareto_diagnostics.html):
   an overview of the Pareto-k diagnostics and Pareto smoothing
 
-**Contents:** [Installation](#installation) · [Examples](#examples) ·
-[Contributing](#contributing-to-posterior) · [Citing](#citing-posterior)
-· [References](#references) · [Licensing](#licensing)
+### Contents
+
+- [Installation](#installation)
+- [Examples](#examples)
+- [Contributing to posterior](#contributing-to-posterior)
+- [Citing posterior](#citing-posterior)
+- [References](#references)
+- [Licensing](#licensing)
 
 ### Installation
 
@@ -305,11 +310,11 @@ print(x4)
 #> # A draws_matrix: 5 iterations, 1 chains, and 3 variables
 #>     variable
 #> draw alpha beta theta
-#>    1 -1.55    1  4.24
-#>    2  0.66    1  6.59
-#>    3 -0.18    1  3.32
-#>    4 -1.86    1  0.48
-#>    5 -0.63    1  1.39
+#>    1  1.53    1  0.62
+#>    2  0.38    1  0.89
+#>    3 -1.15    1  0.30
+#>    4  0.89    1  1.83
+#>    5 -1.37    1  1.69
 ```
 
 Or, we can bind `x1` and `x2` together along the `'draw'` dimension:
@@ -319,17 +324,17 @@ x5 <- bind_draws(x1, x2, along = "draw")
 print(x5)
 #> # A draws_matrix: 10 iterations, 1 chains, and 2 variables
 #>     variable
-#> draw  alpha beta
-#>   1  -1.550    1
-#>   2   0.662    1
-#>   3  -0.175    1
-#>   4  -1.858    1
-#>   5  -0.629    1
-#>   6   0.271    2
-#>   7  -0.605    2
-#>   8   0.044    2
-#>   9  -0.731    2
-#>   10 -0.183    2
+#> draw alpha beta
+#>   1   1.53    1
+#>   2   0.38    1
+#>   3  -1.15    1
+#>   4   0.89    1
+#>   5  -1.37    1
+#>   6  -0.26    2
+#>   7  -2.14    2
+#>   8  -0.45    2
+#>   9  -1.93    2
+#>   10 -0.12    2
 ```
 
 As with all **posterior** methods, `bind_draws` can be used with all
@@ -348,27 +353,27 @@ x <- as_draws_matrix(x)
 print(x)
 #> # A draws_matrix: 10 iterations, 1 chains, and 5 variables
 #>     variable
-#> draw    V1     V2     V3     V4    V5
-#>   1  -0.56 -1.216  0.608 -0.015  2.49
-#>   2  -0.32 -0.524 -0.126 -0.289  1.44
-#>   3  -1.49 -0.154 -0.279 -1.172 -0.12
-#>   4   1.90 -0.769  1.690 -0.842  0.42
-#>   5  -2.13 -1.026 -1.953 -0.085  1.08
-#>   6   0.61  1.619  0.404  0.875  0.85
-#>   7   0.41  0.025  0.229  0.261 -1.29
-#>   8  -0.60  0.062 -0.725 -1.193  1.50
-#>   9   0.20  0.878 -0.066  0.831  0.95
-#>   10 -1.34  0.792  0.714 -1.066  0.27
+#> draw    V1     V2    V3     V4    V5
+#>   1   0.45 -0.516 -1.62  0.676 -0.17
+#>   2  -0.66 -0.059  1.68 -0.215  0.61
+#>   3  -1.26 -1.009  0.40 -0.900  0.59
+#>   4   1.14  0.880 -0.17 -1.587  0.88
+#>   5   0.70 -0.983 -0.85  0.345  0.55
+#>   6  -0.26  0.027 -0.74  0.998  1.48
+#>   7  -0.17 -1.375 -1.55  0.027  0.03
+#>   8   1.78 -1.063 -1.04  1.103  0.17
+#>   9  -0.13  0.563  0.70  0.734  1.01
+#>   10 -0.66 -0.995  1.16 -0.323  1.39
 
 summarise_draws(x, "mean", "sd", "median", "mad")
 #> # A tibble: 5 × 5
-#>   variable    mean    sd  median   mad
-#>   <chr>      <dbl> <dbl>   <dbl> <dbl>
-#> 1 V1       -0.332  1.17  -0.437  1.29 
-#> 2 V2       -0.0314 0.909 -0.0643 1.16 
-#> 3 V3        0.0496 0.964  0.0815 0.657
-#> 4 V4       -0.269  0.784 -0.187  1.14 
-#> 5 V5        0.759  1.03   0.900  0.846
+#>   variable    mean    sd median   mad
+#>   <chr>      <dbl> <dbl>  <dbl> <dbl>
+#> 1 V1        0.0932 0.921 -0.150 0.824
+#> 2 V2       -0.453  0.768 -0.749 0.696
+#> 3 V3       -0.205  1.15  -0.455 1.45 
+#> 4 V4        0.0859 0.865  0.186 0.784
+#> 5 V5        0.653  0.548  0.600 0.620
 ```
 
 Instead of `as_draws_matrix()` we also could have just used
@@ -387,17 +392,17 @@ variables(x) <- paste0("V", 1:5)
 print(x)
 #> # A draws_matrix: 10 iterations, 2 chains, and 5 variables
 #>     variable
-#> draw     V1     V2    V3     V4     V5
-#>   1  -0.720  0.019  1.52 -0.091  1.775
-#>   2  -0.933 -1.200 -0.77 -0.239  0.979
-#>   3  -1.377 -0.230  0.66  1.051  0.385
-#>   4  -0.193 -0.301 -2.17 -1.374 -0.137
-#>   5  -0.106 -0.464 -0.88  1.332  0.745
-#>   6  -1.748  0.736 -0.87 -0.536 -1.124
-#>   7  -0.231 -0.944  0.39  2.679 -0.530
-#>   8   0.074 -0.451 -1.26 -0.294  0.073
-#>   9   1.412  2.234  1.43  2.165 -0.034
-#>   10 -0.459  0.472  1.45 -0.039 -0.478
+#> draw      V1    V2    V3    V4     V5
+#>   1  -0.3838 -0.30  0.89 -0.31 -1.277
+#>   2  -0.0047 -1.29  0.17  0.84 -0.089
+#>   3  -0.9293 -0.46  0.55 -0.28 -0.301
+#>   4   0.9161  0.28  1.21 -0.28  1.404
+#>   5  -0.6903 -0.19 -1.30  0.34  0.191
+#>   6   0.0755  0.96 -1.37  0.45 -1.598
+#>   7  -0.8283 -0.87 -1.26  0.17  0.130
+#>   8  -0.5975 -0.72  1.02 -0.33 -0.084
+#>   9  -0.2340  2.06  0.87  0.47  0.460
+#>   10  1.4864  0.12  0.67 -0.20  0.054
 #> # ... with 10 more draws
 ```
 
