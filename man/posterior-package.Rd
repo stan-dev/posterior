@@ -127,7 +127,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Paul-Christian Bürkner \email{paul.buerkner@gmail.com}
+\strong{Maintainer}: Florence Bockting \email{florence.bockting@gmail.com} [contributor]
 
 Authors:
 \itemize{
@@ -146,7 +146,6 @@ Other contributors:
   \item Jacob Socolar [contributor]
   \item Noa Kallioinen [contributor]
   \item Teemu Säilynoja [contributor]
-  \item Florence Bockting [contributor]
 }
 
 }
