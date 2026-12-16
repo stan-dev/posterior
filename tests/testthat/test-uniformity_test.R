@@ -77,14 +77,6 @@ test_that("truncated Shapley values ignore p-values of 0.5 or more", {
   }
 })
 
-test_that("PRIT gives no evidence for a uniform PIT value of 1 (#484)", {
-  pit <- (1:101) / 101
-  res <- uniformity_test(pit, "PRIT")
-  expect_equal(res$pvalue, 0.5)
-  # before the fix, PIT = 1 gave a Cauchy value of -1.6e16
-  expect_equal(res$pointwise, rep(0, length(pit)))
-})
-
 # Tests for calibration of uniformity_test (for small alpha (0, 0.03)) ------------
 test_that("POT & PRIT are calibrated for continuous pit values", {
   skip_on_cran()

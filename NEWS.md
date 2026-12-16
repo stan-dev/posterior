@@ -2,7 +2,8 @@
 
 ### Bug Fixes
 
-* `uniformity_test()` uses same truncation for the pointwise Shapley values as for the global p-value by @florence-bockting in #TODO
+* `uniformity_test()` uses same truncation for the pointwise Shapley values as
+for the global p-value by @florence-bockting in #489
 
 # posterior 1.8.1
 
