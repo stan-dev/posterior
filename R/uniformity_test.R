@@ -64,12 +64,18 @@ uniformity_test <- function(pit, test, truncate = NULL) {
       PRIT = .prit_test
     )
 
+    # p-values are in the order of the sorted PIT values for all tests
     pit_sorted           <- sort(pit)
-    std_cauchy_values    <- .compute_cauchy(test_fn(pit_sorted))
+    p_values             <- test_fn(pit_sorted)
     p_value_CCT          <- .cauchy_combination_test(
-      test_fn(pit),
+      p_values,
       truncate = truncate
     )
+    # use the same truncation for the Shapley values as for the global test
+    std_cauchy_values    <- .compute_cauchy(p_values)
+    if (truncate) {
+      std_cauchy_values[p_values >= 0.5] <- 0
+    }
     pointwise_contributions  <- .compute_shapley_values(std_cauchy_values)
 
     res <- list()
