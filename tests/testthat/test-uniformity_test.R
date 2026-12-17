@@ -78,12 +78,14 @@ test_that("piet_test handles boundary values of 0 and 1", {
 })
 
 test_that("piet_test handles extreme values stably", {
-  # Testing values very close to 0 and 1
-  x <- c(1e-17, 1 - 1e-17)
-  expected <- c(2e-17, 2e-17)
+  # Testing values very close to 0 and 1. 1 - 1e-17 rounds to 1 in double
+  # precision, so the value near 1 is 1 - 2^-40. The ratio checks the
+  # relative error, as expect_equal() uses an absolute tolerance for values
+  # this small.
+  x <- c(1e-20, 1e-300, 1 - 2^-40)
+  expected <- c(2e-20, 2e-300, 2 * 2^-40)
 
-  # Tolerance needs to be adjusted for very small numbers
-  expect_equal(.piet_test(x), expected, tolerance = 1e-16)
+  expect_equal(.piet_test(x) / expected, rep(1, 3))
 })
 
 test_that("piet_test handles NA, NaN, and empty inputs correctly", {
@@ -130,6 +132,16 @@ test_that("pot_test handles NAs", {
   expected <- c(0.5, NA)
 
   expect_equal(.pot_test(x_na), expected)
+})
+
+test_that("uniformity_test gives a positive p-value for a PIT value near 0", {
+  pit <- c(seq(0.01, 0.99, length.out = 99), 1e-20)
+
+  for (test in c("POT", "PIET")) {
+    res <- uniformity_test(pit, test = test)
+    expect_true(res$pvalue > 0)
+    expect_true(all(is.finite(res$pointwise)))
+  }
 })
 
 test_that("prit_test computes correct p-values", {
