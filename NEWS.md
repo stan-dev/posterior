@@ -1,7 +1,13 @@
+# posterior (development)
+
+### Bug Fixes
+
+* `uniformity_test()` uses same truncation for the pointwise Shapley values as
+for the global p-value by @florence-bockting in #489
+
 # posterior 1.8.1
 
 * Fix minor issues arising in CRAN checks on R devel.
-
 
 # posterior 1.8.0
 
