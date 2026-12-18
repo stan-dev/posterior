@@ -132,8 +132,10 @@ uniformity_test <- function(pit, test, truncate = NULL) {
 #' @return Numeric vector of p-values.
 #' @noRd
 .piet_test <- function(x) {
-  cdf_exp <- pexp(-log(x), rate = 1) # same as 1-x but numerically more stable
-  p_values <- 2 * pmin(cdf_exp, 1 - cdf_exp)
+  # pexp(-log(x)) equals 1 - x, so the two tail probabilities are 1 - x and
+  # x; using x directly keeps the precision of small PIT values, which
+  # 1 - pexp(-log(x)) loses to cancellation
+  p_values <- pmax(2 * pmin(x, 1 - x), 0)
 
   return(p_values)
 }
