@@ -1,5 +1,22 @@
 # Changelog
 
+## posterior (development version)
+
+#### Bug Fixes
+
+- [`uniformity_test()`](https://mc-stan.org/posterior/reference/uniformity_test.md)
+  uses same truncation for the pointwise Shapley values as for the
+  global p-value by
+  [@florence-bockting](https://github.com/florence-bockting) in
+  [\#489](https://github.com/stan-dev/posterior/issues/489).
+- [`entropy()`](https://mc-stan.org/posterior/reference/entropy.md) and
+  [`dissent()`](https://mc-stan.org/posterior/reference/dissent.md)
+  return correct values in
+  [`summarise_draws()`](https://mc-stan.org/posterior/reference/draws_summary.md)
+  with more than one chain by
+  [@florence-bockting](https://github.com/florence-bockting) in
+  [\#494](https://github.com/stan-dev/posterior/issues/494).
+
 ## posterior 1.8.1
 
 CRAN release: 2026-11-26
