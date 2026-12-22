@@ -12,7 +12,7 @@ changes are made in the *source* file. This generally means you’ll need
 to edit [roxygen2
 comments](https://roxygen2.r-lib.org/articles/roxygen2.html) in an `.R`,
 not a `.Rd` file. You can find the `.R` file that generates the `.Rd` by
-reading the comment in the first line.
+reading the comment in the second line.
 
 ## Bigger changes
 
@@ -45,7 +45,11 @@ if this process is new to you.
 - Make your changes, commit to git, and then create a PR by running
   `usethis::pr_push()`, and following the prompts in your browser. The
   title of your PR should briefly describe the change. The body of your
-  PR should contain `Fixes #issue-number`.
+  PR should contain `Fixes #issue-number`. Fill in the PR template,
+  including the AI disclosure.
+
+- You do not need to squash your commits. We merge PRs with a merge
+  commit, so the commit history of your branch is kept.
 
 - For user-facing changes, add a bullet to the top of `NEWS.md`
   (i.e. just below the first header). Follow the style already used in
@@ -60,7 +64,9 @@ if this process is new to you.
 - We use [roxygen2](https://cran.r-project.org/package=roxygen2), with
   [Markdown
   syntax](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html),
-  for documentation.
+  for documentation. Run `devtools::document()` with the roxygen2
+  version given in the `Config/roxygen2/version` field of `DESCRIPTION`.
+  A different version can rewrite many `.Rd` files.
 
 - We use [testthat](https://cran.r-project.org/package=testthat) for
   unit tests. Contributions with test cases included are easier to
