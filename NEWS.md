@@ -1,9 +1,11 @@
-# posterior (development)
+# posterior (development version)
 
 ### Bug Fixes
 
 * `uniformity_test()` uses same truncation for the pointwise Shapley values as
-for the global p-value by @florence-bockting in #489
+for the global p-value by @florence-bockting in #489.
+* `entropy()` and `dissent()` return correct values in `summarise_draws()` with more
+than one chain by @florence-bockting in #494.
 
 # posterior 1.8.1
 

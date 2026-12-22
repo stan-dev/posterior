@@ -87,3 +87,27 @@ test_that("dissent works on rvars", {
   # know about the missing level at the end
   expect_equal(dissent(as_rvar_numeric(x)), c(-sum(p * log2(1 - abs(1:3 - 1.75) / 2)), 0, 1))
 })
+
+
+# matrix input ------------------------------------------------------------
+
+test_that("discrete summaries treat matrix input as one vector of draws", {
+  set.seed(1234)
+  x <- matrix(sample(1:3, 4000, replace = TRUE), nrow = 1000, ncol = 4)
+  expect_equal(entropy(x), entropy(as.vector(x)))
+  expect_equal(dissent(x), dissent(as.vector(x)))
+  expect_equal(modal_category(x), modal_category(as.vector(x)))
+
+  # a constant matrix has one category
+  expect_equal(entropy(matrix(2, nrow = 1000, ncol = 4)), 0)
+  expect_equal(dissent(matrix(2, nrow = 1000, ncol = 4)), 0)
+})
+
+test_that("summarise_draws gives the same discrete summaries for 1 and 4 chains", {
+  set.seed(1234)
+  y <- sample(1:3, 4000, replace = TRUE)
+  funs <- list(entropy = entropy, dissent = dissent, modal_category = modal_category)
+  sum_1 <- summarise_draws(draws_array(y = y, .nchains = 1), funs)
+  sum_4 <- summarise_draws(draws_array(y = y, .nchains = 4), funs)
+  expect_equal(sum_4, sum_1)
+})
