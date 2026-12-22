@@ -38,6 +38,45 @@ test_that("uniformity_test errors on invalid test", {
                "`test` must be one of")
 })
 
+test_that("pointwise p-values follow the order of the sorted PIT values", {
+  set.seed(4711)
+  # include ties to check that they keep the order too
+  pit <- c(runif(50), sample((1:20) / 20, 30, replace = TRUE))
+  pit_sorted <- sort(pit)
+  idx <- order(pit)
+  # PIET and PRIT compute one p-value for each PIT value
+  expect_equal(.piet_test(pit_sorted), .piet_test(pit)[idx])
+  expect_equal(.prit_test(pit_sorted), .prit_test(pit)[idx])
+  # POT sorts the PIT values internally
+  expect_equal(.pot_test(pit_sorted), .pot_test(pit))
+})
+
+test_that("uniformity_test does not depend on the order of the PIT values", {
+  set.seed(4711)
+  pit <- runif(50)
+  pit_shuffled <- sample(pit)
+  for (test in c("POT", "PIET", "PRIT")) {
+    for (truncate in c(TRUE, FALSE)) {
+      expect_equal(
+        uniformity_test(pit, test, truncate),
+        uniformity_test(pit_shuffled, test, truncate)
+      )
+    }
+  }
+})
+
+test_that("truncated Shapley values ignore p-values of 0.5 or more", {
+  set.seed(4711)
+  pit <- runif(50)
+  for (test in c("POT", "PRIT")) {
+    p <- switch(test, POT = .pot_test, PRIT = .prit_test)(sort(pit))
+    cauchy <- .compute_cauchy(p)
+    cauchy[p >= 0.5] <- 0
+    res <- uniformity_test(pit, test, truncate = TRUE)
+    expect_equal(res$pointwise, .compute_shapley_values(cauchy))
+  }
+})
+
 # Tests for calibration of uniformity_test (for small alpha (0, 0.03)) ------------
 test_that("POT & PRIT are calibrated for continuous pit values", {
   skip_on_cran()
