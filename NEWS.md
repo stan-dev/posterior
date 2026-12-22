@@ -1,7 +1,7 @@
 # posterior (development version)
 
 * Fix wrong `entropy()` and `dissent()` values in `summarise_draws()` with more
-than one chain by @florence-bockting in #TODO.
+than one chain by @florence-bockting in #494.
 
 # posterior 1.8.1
 
