@@ -1,3 +1,8 @@
+# posterior (development version)
+
+* Fix wrong `entropy()` and `dissent()` values in `summarise_draws()` with more
+than one chain by @florence-bockting in #TODO.
+
 # posterior 1.8.1
 
 * Fix minor issues arising in CRAN checks on R devel.

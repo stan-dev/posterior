@@ -223,7 +223,7 @@ simple_table <- function(x) {
     values <- levels(x)
     x_int <- as.integer(x)
   } else {
-    values <- unique(x)
+    values <- unique(as.vector(x))
     x_int <- match(x, values)
   }
   list(
