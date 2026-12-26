@@ -24,6 +24,10 @@
 #'   possible, otherwise errors. The default is `.cores = 1`, in which case no
 #'   parallelization is implemented. By default, a socket cluster is used on
 #'   Windows and forks otherwise.
+#'   Parallel computation needs more memory than computation on one core,
+#'   and the memory use grows with the number of cores. It can be several
+#'   times the size of `.x`. To check, compare `object.size(.x)` with the
+#'   available memory, for example `ps::ps_system_memory()$avail`.
 #'
 #' @return
 #' The `summarise_draws()` methods return a [tibble][tibble::tibble] data frame.
