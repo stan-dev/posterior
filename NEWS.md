@@ -1,5 +1,9 @@
 # posterior (development version)
 
+### Documentation
+
+* Document parallel computation options for `rstar()` (#178).
+
 ### Bug Fixes
 
 * `uniformity_test()` uses same truncation for the pointwise Shapley values as
