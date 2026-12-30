@@ -136,3 +136,12 @@ test_that("draws summaries can be converted to data frames", {
 
   expect_equal(as.data.frame(summarise_draws(draws_matrix, mean, quantile2)), ref)
 })
+
+test_that("printing a draws_summary keeps column formats set by the user", {
+  x <- summarise_draws(example_draws(), "mean", "rhat")
+  x$rhat <- tibble::num(x$rhat, digits = 3)
+  expect_output(print(x), "<num:.3!>", fixed = TRUE)
+
+  # num_args still take precedence
+  expect_output(print(x, num_args = list(digits = 1)), "<num:.1!>", fixed = TRUE)
+})

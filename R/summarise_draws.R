@@ -289,9 +289,12 @@ summary.rvar <- function(object, ...) {
 #' @export
 print.draws_summary <- function(x, ..., num_args = NULL) {
   num_args <- num_args %||% attr(x, "num_args")
-  for (i in seq_cols(x)) {
-    if (is.numeric(x[[i]])) {
-      x[[i]] <- do.call(tibble::set_num_opts, c(list(x[[i]]), num_args))
+  # without num_args, set_num_opts() would reset the formats set by the user
+  if (length(num_args)) {
+    for (i in seq_cols(x)) {
+      if (is.numeric(x[[i]])) {
+        x[[i]] <- do.call(tibble::set_num_opts, c(list(x[[i]]), num_args))
+      }
     }
   }
   NextMethod()
