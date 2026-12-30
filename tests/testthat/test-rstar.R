@@ -56,11 +56,12 @@ test_that("rstar works with ranger and uncertainty", {
   skip_if_not_installed("caret")
   skip_if_not_installed("ranger")
   x <- example_draws()
+  # deliberately omit stringsAsFactors = FALSE so that on R < 4.0 splitrule
+  # arrives as a factor, exercising the conversion in rstar()
   caret_grid <- data.frame(
     mtry = 3,
     splitrule = "gini",
-    min.node.size = 1,
-    stringsAsFactors = FALSE
+    min.node.size = 1
   )
   val <- rstar(x, method = "ranger", uncertainty = TRUE,
                nsimulations = 10, hyperparameters = caret_grid)

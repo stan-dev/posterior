@@ -155,11 +155,16 @@ rstar <- function(x, split = TRUE,
   # tuning parameters (e.g. ranger's splitrule) may arrive as factors. caret
   # expects those parameters as character values, as on R >= 4.0.
   if (is.data.frame(caret_grid)) {
-    caret_grid[] <- lapply(
-      caret_grid,
-      function(value) if (is.factor(value)) as.character(value) else value
+    # Rebuild the data frame from the converted list rather than assigning
+    # back into it: on R < 4.0, data frame column assignment would turn
+    # character columns back into factors.
+    caret_grid <- as.data.frame(
+      lapply(
+        caret_grid,
+        function(value) if (is.factor(value)) as.character(value) else value
+      ),
+      stringsAsFactors = FALSE
     )
-    caret_grid <- as.data.frame(caret_grid, stringsAsFactors = FALSE)
   } else if (is.list(caret_grid)) {
     caret_grid <- lapply(
       caret_grid,
