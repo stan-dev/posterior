@@ -2,7 +2,7 @@
 
 ### Documentation
 
-* Document parallel computation options for `rstar()` (#178).
+* Document parallel computation options for `rstar()` by @aabhanshisharma18-oct in #500.
 
 ### Bug Fixes
 
