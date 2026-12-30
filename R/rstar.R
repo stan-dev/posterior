@@ -151,6 +151,22 @@ rstar <- function(x, split = TRUE,
     caret_grid <- hyperparameters
   }
 
+  # On R < 4.0, data.frame() defaults to stringsAsFactors = TRUE, so character
+  # tuning parameters (e.g. ranger's splitrule) may arrive as factors. caret
+  # expects those parameters as character values, as on R >= 4.0.
+  if (is.data.frame(caret_grid)) {
+    caret_grid[] <- lapply(
+      caret_grid,
+      function(value) if (is.factor(value)) as.character(value) else value
+    )
+    caret_grid <- as.data.frame(caret_grid, stringsAsFactors = FALSE)
+  } else if (is.list(caret_grid)) {
+    caret_grid <- lapply(
+      caret_grid,
+      function(value) if (is.factor(value)) as.character(value) else value
+    )
+  }
+
   # reserved variables should not be used for classification
   reserved_vars <- all_reserved_variables(x)
   reserved_vars <- setdiff(reserved_vars, ".chain")

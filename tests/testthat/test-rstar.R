@@ -59,7 +59,8 @@ test_that("rstar works with ranger and uncertainty", {
   caret_grid <- data.frame(
     mtry = 3,
     splitrule = "gini",
-    min.node.size = 1
+    min.node.size = 1,
+    stringsAsFactors = FALSE
   )
   val <- rstar(x, method = "ranger", uncertainty = TRUE,
                nsimulations = 10, hyperparameters = caret_grid)
