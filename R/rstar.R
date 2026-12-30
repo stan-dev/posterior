@@ -62,12 +62,8 @@
 #'   MCMC sample, it is recommended to try both of these classifiers.
 #'
 #'   `trControl` cannot be passed through `...` because `rstar()` sets it
-#'   internally. To use multiple cores with `uncertainty = FALSE`, a classifier
-#'   that supports threading can be used, for example
-#'   `rstar(x, method = "ranger", num.threads = 4)`. With
-#'   `uncertainty = TRUE`, `ranger` does not work; register a parallel backend
-#'   with `doParallel::registerDoParallel(4)` and use
-#'   `rstar(x, method = "parRF", uncertainty = TRUE)`.
+#'   internally. To use multiple cores, a classifier that supports threading
+#'   can be used, for example `rstar(x, method = "ranger", num.threads = 4)`.
 #'
 #' @return A numeric vector of length 1 (by default) or length `nsimulations`
 #'   (if `uncertainty = TRUE`).
@@ -157,27 +153,6 @@ rstar <- function(x, split = TRUE,
       stop_no_call("'hyperparameters' must be a list or NULL.")
     }
     caret_grid <- hyperparameters
-  }
-
-  # On R < 4.0, data.frame() defaults to stringsAsFactors = TRUE, so character
-  # tuning parameters (e.g. ranger's splitrule) may arrive as factors. caret
-  # expects those parameters as character values, as on R >= 4.0.
-  if (is.data.frame(caret_grid)) {
-    # Rebuild the data frame from the converted list rather than assigning
-    # back into it: on R < 4.0, data frame column assignment would turn
-    # character columns back into factors.
-    caret_grid <- as.data.frame(
-      lapply(
-        caret_grid,
-        function(value) if (is.factor(value)) as.character(value) else value
-      ),
-      stringsAsFactors = FALSE
-    )
-  } else if (is.list(caret_grid)) {
-    caret_grid <- lapply(
-      caret_grid,
-      function(value) if (is.factor(value)) as.character(value) else value
-    )
   }
 
   # reserved variables should not be used for classification
