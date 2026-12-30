@@ -23,7 +23,7 @@ default is \code{TRUE}.}
 
 \item{uncertainty}{(logical). Indicates whether to provide a vector of R*
 values representing uncertainty in the calculated value (if \code{TRUE}) or a
-single value (if \code{FALSE}). The default is \code{TRUE.}}
+single value (if \code{FALSE}). The default is \code{FALSE}.}
 
 \item{method}{(string) The machine learning classifier to use (must be
 available in the \pkg{caret} package). The default is \code{"rf"}, which calls
@@ -31,12 +31,12 @@ the random forest classifier.}
 
 \item{hyperparameters}{(named list) Hyperparameter settings passed to the classifier.
 The default for the random forest classifier (\code{method = "rf"}) is
-\code{list(mtry = floor(sqt(nvariables(x))))}.
+\code{list(mtry = floor(sqrt(nvariables(x))))}.
 The default for the gradient-based model (\code{method = "gbm"}) is
 \code{list(interaction.depth = 3, n.trees = 50, shrinkage = 0.1, n.minobsinnode = 10)}.}
 
 \item{training_proportion}{(positive real) The proportion (in \verb{(0,1)}) of
-iterations in used to train the classifier. The default is \code{0.7}.}
+iterations used to train the classifier. The default is \code{0.7}.}
 
 \item{nsimulations}{(positive integer) The number of R* values in the
 returned vector if \code{uncertainty} is \code{TRUE}. The default is \code{1000.}}
@@ -80,6 +80,14 @@ to perform best for target distributions of around 4 dimensions and above.
 For lower dimensional targets, gradient boosted models (called via
 \code{method = "gbm"}) tend to have a higher classification accuracy. On a given
 MCMC sample, it is recommended to try both of these classifiers.
+
+\code{trControl} cannot be passed through \code{...} because \code{rstar()} sets it
+internally. To use multiple cores with \code{uncertainty = FALSE}, a classifier
+that supports threading can be used, for example
+\code{rstar(x, method = "ranger", num.threads = 4)}. With
+\code{uncertainty = TRUE}, \code{ranger} does not work; register a parallel backend
+with \code{doParallel::registerDoParallel(4)} and use
+\code{rstar(x, method = "parRF", uncertainty = TRUE)}.
 }
 \examples{
 \donttest{
