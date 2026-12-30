@@ -39,7 +39,7 @@ rstar(
 
   (logical). Indicates whether to provide a vector of R\* values
   representing uncertainty in the calculated value (if `TRUE`) or a
-  single value (if `FALSE`). The default is `TRUE.`
+  single value (if `FALSE`). The default is `FALSE`.
 
 - method:
 
@@ -51,13 +51,13 @@ rstar(
 
   (named list) Hyperparameter settings passed to the classifier. The
   default for the random forest classifier (`method = "rf"`) is
-  `list(mtry = floor(sqt(nvariables(x))))`. The default for the
+  `list(mtry = floor(sqrt(nvariables(x))))`. The default for the
   gradient-based model (`method = "gbm"`) is
   `list(interaction.depth = 3, n.trees = 50, shrinkage = 0.1, n.minobsinnode = 10)`.
 
 - training_proportion:
 
-  (positive real) The proportion (in `(0,1)`) of iterations in used to
+  (positive real) The proportion (in `(0,1)`) of iterations used to
   train the classifier. The default is `0.7`.
 
 - nsimulations:
@@ -103,6 +103,14 @@ and above. For lower dimensional targets, gradient boosted models
 (called via `method = "gbm"`) tend to have a higher classification
 accuracy. On a given MCMC sample, it is recommended to try both of these
 classifiers.
+
+`trControl` cannot be passed through `...` because `rstar()` sets it
+internally. To use multiple cores with `uncertainty = FALSE`, a
+classifier that supports threading can be used, for example
+`rstar(x, method = "ranger", num.threads = 4)`. With
+`uncertainty = TRUE`, `ranger` does not work; register a parallel
+backend with `doParallel::registerDoParallel(4)` and use
+`rstar(x, method = "parRF", uncertainty = TRUE)`.
 
 ## References
 

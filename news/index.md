@@ -2,6 +2,13 @@
 
 ## posterior (development version)
 
+#### Documentation
+
+- Document parallel computation options for
+  [`rstar()`](https://mc-stan.org/posterior/reference/rstar.md) by
+  [@aabhanshisharma18-oct](https://github.com/aabhanshisharma18-oct) in
+  [\#500](https://github.com/stan-dev/posterior/issues/500).
+
 #### Bug Fixes
 
 - [`uniformity_test()`](https://mc-stan.org/posterior/reference/uniformity_test.md)
