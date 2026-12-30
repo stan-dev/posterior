@@ -56,7 +56,11 @@ globally via the \code{posterior.num_args} \link[base:options]{option}.}
 summaries for different variables in parallel. Coerced to integer if
 possible, otherwise errors. The default is \code{.cores = 1}, in which case no
 parallelization is implemented. By default, a socket cluster is used on
-Windows and forks otherwise.}
+Windows and forks otherwise.
+Parallel computation needs more memory than computation on one core,
+and the memory use grows with the number of cores. It can be several
+times the size of \code{.x}. To check, compare \code{object.size(.x)} with the
+available memory, for example \code{ps::ps_system_memory()$avail}.}
 }
 \value{
 The \code{summarise_draws()} methods return a \link[tibble:tibble]{tibble} data frame.
