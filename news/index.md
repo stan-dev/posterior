@@ -8,6 +8,10 @@
   [`rstar()`](https://mc-stan.org/posterior/reference/rstar.md) by
   [@aabhanshisharma18-oct](https://github.com/aabhanshisharma18-oct) in
   [\#500](https://github.com/stan-dev/posterior/issues/500).
+- Document the memory use of `.cores` in
+  [`summarise_draws()`](https://mc-stan.org/posterior/reference/draws_summary.md)
+  by [@soujasK](https://github.com/soujasK) in
+  [\#495](https://github.com/stan-dev/posterior/issues/495).
 
 #### Bug Fixes
 

@@ -145,7 +145,11 @@ globally via the <code>posterior.num_args</code> <a href="https://rdrr.io/r/base
 summaries for different variables in parallel. Coerced to integer if
 possible, otherwise errors. The default is <code>.cores = 1</code>, in which case no
 parallelization is implemented. By default, a socket cluster is used on
-Windows and forks otherwise.</p></dd>
+Windows and forks otherwise.
+Parallel computation needs more memory than computation on one core,
+and the memory use grows with the number of cores. It can be several
+times the size of <code>.x</code>. To check, compare <code>object.size(.x)</code> with the
+available memory, for example <code>ps::ps_system_memory()$avail</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
