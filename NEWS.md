@@ -1,5 +1,10 @@
 # posterior (development version)
 
+### Documentation
+
+* Document parallel computation options for `rstar()` by @aabhanshisharma18-oct in #500.
+* Document the memory use of `.cores` in `summarise_draws()` by @soujasK in #495.
+
 ### Bug Fixes
 
 * `rstar(uncertainty = TRUE)` with `method = "ranger"` now works on R < 4.0.
