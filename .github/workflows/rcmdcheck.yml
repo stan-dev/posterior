@@ -47,12 +47,12 @@ jobs:
 
       - uses: r-lib/actions/setup-pandoc@v2
 
-      - name: Remove randomForest from DESCRIPTION and examples for R 3.6
+      - name: Remove randomForest and ranger for R 3.6
         if: ${{ matrix.config.r == '3.6' }}
         run: |
-          # Remove randomForest from DESCRIPTION
+          # Remove randomForest and ranger from DESCRIPTION (ranger requires C++14)
           desc_lines <- readLines("DESCRIPTION")
-          desc_lines <- desc_lines[!grepl("randomForest", desc_lines)]
+          desc_lines <- desc_lines[!grepl("randomForest|ranger", desc_lines)]
           writeLines(desc_lines, "DESCRIPTION")
 
           # Remove randomForest from rstar.Rd examples

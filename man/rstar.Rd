@@ -82,12 +82,8 @@ For lower dimensional targets, gradient boosted models (called via
 MCMC sample, it is recommended to try both of these classifiers.
 
 \code{trControl} cannot be passed through \code{...} because \code{rstar()} sets it
-internally. To use multiple cores with \code{uncertainty = FALSE}, a classifier
-that supports threading can be used, for example
-\code{rstar(x, method = "ranger", num.threads = 4)}. With
-\code{uncertainty = TRUE}, \code{ranger} does not work; register a parallel backend
-with \code{doParallel::registerDoParallel(4)} and use
-\code{rstar(x, method = "parRF", uncertainty = TRUE)}.
+internally. To use multiple cores, a classifier that supports threading
+can be used, for example \code{rstar(x, method = "ranger", num.threads = 4)}.
 }
 \examples{
 \donttest{
