@@ -140,8 +140,13 @@ test_that("draws summaries can be converted to data frames", {
 test_that("printing a draws_summary keeps column formats set by the user", {
   x <- summarise_draws(example_draws(), "mean", "rhat")
   x$rhat <- tibble::num(x$rhat, digits = 3)
-  expect_output(print(x), "<num:.3!>", fixed = TRUE)
+  expect_snapshot(print(x))
 
-  # num_args still take precedence
-  expect_output(print(x, num_args = list(digits = 1)), "<num:.1!>", fixed = TRUE)
+  # num_args passed to print() take precedence
+  expect_snapshot(print(x, num_args = list(digits = 1)))
+
+  # num_args stored by summarise_draws() do not
+  x <- summarise_draws(example_draws(), "mean", "rhat", .num_args = list(sigfig = 2))
+  x$rhat <- tibble::num(x$rhat, digits = 3)
+  expect_snapshot(print(x))
 })
