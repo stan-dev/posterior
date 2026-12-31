@@ -174,12 +174,8 @@ For lower dimensional targets, gradient boosted models (called via
 <code>method = "gbm"</code>) tend to have a higher classification accuracy. On a given
 MCMC sample, it is recommended to try both of these classifiers.</p>
 <p><code>trControl</code> cannot be passed through <code>...</code> because <code>rstar()</code> sets it
-internally. To use multiple cores with <code>uncertainty = FALSE</code>, a classifier
-that supports threading can be used, for example
-<code>rstar(x, method = "ranger", num.threads = 4)</code>. With
-<code>uncertainty = TRUE</code>, <code>ranger</code> does not work; register a parallel backend
-with <code>doParallel::registerDoParallel(4)</code> and use
-<code>rstar(x, method = "parRF", uncertainty = TRUE)</code>.</p>
+internally. To use multiple cores, a classifier that supports threading
+can be used, for example <code>rstar(x, method = "ranger", num.threads = 4)</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -251,7 +247,7 @@ diagnostic with uncertainty using gradient-boosted machines.
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.466667</span>
 <span class="r-plt img"><img src="rstar-1.png" alt="" width="700" height="433"></span>
 <span class="r-plt img"><img src="rstar-2.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.533333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.666667</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

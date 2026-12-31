@@ -15,6 +15,10 @@
 
 #### Bug Fixes
 
+- [`rstar()`](https://mc-stan.org/posterior/reference/rstar.md) with
+  `uncertainty = TRUE` works with `method = "ranger"` by
+  [@flaviomartil](https://github.com/flaviomartil) in
+  [\#498](https://github.com/stan-dev/posterior/issues/498).
 - [`uniformity_test()`](https://mc-stan.org/posterior/reference/uniformity_test.md)
   uses same truncation for the pointwise Shapley values as for the
   global p-value by

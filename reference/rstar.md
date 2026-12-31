@@ -105,12 +105,8 @@ accuracy. On a given MCMC sample, it is recommended to try both of these
 classifiers.
 
 `trControl` cannot be passed through `...` because `rstar()` sets it
-internally. To use multiple cores with `uncertainty = FALSE`, a
-classifier that supports threading can be used, for example
-`rstar(x, method = "ranger", num.threads = 4)`. With
-`uncertainty = TRUE`, `ranger` does not work; register a parallel
-backend with `doParallel::registerDoParallel(4)` and use
-`rstar(x, method = "parRF", uncertainty = TRUE)`.
+internally. To use multiple cores, a classifier that supports threading
+can be used, for example `rstar(x, method = "ranger", num.threads = 4)`.
 
 ## References
 
@@ -182,6 +178,6 @@ if (require("caret", quietly = TRUE) && require("randomForest", quietly = TRUE))
 #> [1] 1.466667
 
 
-#> [1] 1.533333
+#> [1] 1.666667
 # }
 ```
