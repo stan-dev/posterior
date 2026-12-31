@@ -16,7 +16,9 @@
 (the default), uses the arguments stored in the \code{"num_args"} attribute of
 \code{x}, as set by the \code{.num_args} argument of \code{\link[=summarise_draws]{summarise_draws()}}, which
 itself can be controlled globally via the \code{posterior.num_args}
-\link[base:options]{option}.}
+\link[base:options]{option}. Stored arguments do not apply to columns that
+already have a format, for example one set with \link[tibble:num]{num()}. If
+\code{num_args} is given, it applies to all numeric columns.}
 }
 \value{
 An invisible version of the input object.
