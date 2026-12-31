@@ -31,7 +31,10 @@ print(x, ..., num_args = NULL)
   argument of
   [`summarise_draws()`](https://mc-stan.org/posterior/reference/draws_summary.md),
   which itself can be controlled globally via the `posterior.num_args`
-  [option](https://rdrr.io/r/base/options.html).
+  [option](https://rdrr.io/r/base/options.html). Stored arguments do not
+  apply to columns that already have a format, for example one set with
+  [num()](https://tibble.tidyverse.org/reference/num.html). If
+  `num_args` is given, it applies to all numeric columns.
 
 ## Value
 

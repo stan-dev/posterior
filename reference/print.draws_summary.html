@@ -92,7 +92,9 @@
 (the default), uses the arguments stored in the <code>"num_args"</code> attribute of
 <code>x</code>, as set by the <code>.num_args</code> argument of <code><a href="draws_summary.html">summarise_draws()</a></code>, which
 itself can be controlled globally via the <code>posterior.num_args</code>
-<a href="https://rdrr.io/r/base/options.html" class="external-link">option</a>.</p></dd>
+<a href="https://rdrr.io/r/base/options.html" class="external-link">option</a>. Stored arguments do not apply to columns that
+already have a format, for example one set with <a href="https://tibble.tidyverse.org/reference/num.html" class="external-link">num()</a>. If
+<code>num_args</code> is given, it applies to all numeric columns.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -31,6 +31,12 @@
   with more than one chain by
   [@florence-bockting](https://github.com/florence-bockting) in
   [\#494](https://github.com/stan-dev/posterior/issues/494).
+- [`print()`](https://rdrr.io/r/base/print.html) for
+  [`summarise_draws()`](https://mc-stan.org/posterior/reference/draws_summary.md)
+  output keeps column formats set with
+  [`tibble::num()`](https://tibble.tidyverse.org/reference/num.html) by
+  [@FlakesZ](https://github.com/FlakesZ) in
+  [\#501](https://github.com/stan-dev/posterior/issues/501).
 
 ## posterior 1.8.1
 
