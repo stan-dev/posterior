@@ -12,6 +12,8 @@
 for the global p-value by @florence-bockting in #489.
 * `entropy()` and `dissent()` return correct values in `summarise_draws()` with more
 than one chain by @florence-bockting in #494.
+* `print()` for `summarise_draws()` output keeps column formats set with
+`tibble::num()` by @FlakesZ in #501.
 
 # posterior 1.8.1
 

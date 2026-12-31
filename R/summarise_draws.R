@@ -272,7 +272,9 @@ summary.rvar <- function(object, ...) {
 #'   (the default), uses the arguments stored in the `"num_args"` attribute of
 #'   `x`, as set by the `.num_args` argument of [summarise_draws()], which
 #'   itself can be controlled globally via the `posterior.num_args`
-#'   [option][base::options].
+#'   [option][base::options]. Stored arguments do not apply to columns that
+#'   already have a format, for example one set with [num()][tibble::num]. If
+#'   `num_args` is given, it applies to all numeric columns.
 #' @param ... Additional arguments passed to [tibble::print.tbl_df()]
 #' @returns
 #' An invisible version of the input object.
@@ -288,9 +290,12 @@ summary.rvar <- function(object, ...) {
 #' print(s, num_args = list(digits = 3))
 #' @export
 print.draws_summary <- function(x, ..., num_args = NULL) {
+  # formats of single columns take precedence over stored num_args
+  keep_formats <- is.null(num_args)
   num_args <- num_args %||% attr(x, "num_args")
   for (i in seq_cols(x)) {
-    if (is.numeric(x[[i]])) {
+    has_format <- !is.null(attr(x[[i]], "pillar"))
+    if (is.numeric(x[[i]]) && !(keep_formats && has_format)) {
       x[[i]] <- do.call(tibble::set_num_opts, c(list(x[[i]]), num_args))
     }
   }
