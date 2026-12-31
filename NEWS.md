@@ -7,6 +7,7 @@
 
 ### Bug Fixes
 
+* `rstar()` with `uncertainty = TRUE` works with `method = "ranger"` by @flaviomartil in #498.
 * `uniformity_test()` uses same truncation for the pointwise Shapley values as
 for the global p-value by @florence-bockting in #489.
 * `entropy()` and `dissent()` return correct values in `summarise_draws()` with more

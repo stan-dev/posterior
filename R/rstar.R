@@ -62,12 +62,8 @@
 #'   MCMC sample, it is recommended to try both of these classifiers.
 #'
 #'   `trControl` cannot be passed through `...` because `rstar()` sets it
-#'   internally. To use multiple cores with `uncertainty = FALSE`, a classifier
-#'   that supports threading can be used, for example
-#'   `rstar(x, method = "ranger", num.threads = 4)`. With
-#'   `uncertainty = TRUE`, `ranger` does not work; register a parallel backend
-#'   with `doParallel::registerDoParallel(4)` and use
-#'   `rstar(x, method = "parRF", uncertainty = TRUE)`.
+#'   internally. To use multiple cores, a classifier that supports threading
+#'   can be used, for example `rstar(x, method = "ranger", num.threads = 4)`.
 #'
 #' @return A numeric vector of length 1 (by default) or length `nsimulations`
 #'   (if `uncertainty = TRUE`).
@@ -166,6 +162,7 @@ rstar <- function(x, split = TRUE,
   ndraws <- ndraws(x)
   class(x) <- "data.frame"
   x$.chain <- as.factor(x$.chain)
+  levels(x$.chain) <- paste0("chain", levels(x$.chain))
 
   # create training / testing sets
   random_draws <- sample(seq_len(ndraws), training_proportion * ndraws)
@@ -177,7 +174,7 @@ rstar <- function(x, split = TRUE,
     .chain ~ .,
     data = training_data,
     method = method,
-    trControl = caret::trainControl(method = 'none'),
+    trControl = caret::trainControl(method = "none", classProbs = uncertainty),
     tuneGrid = caret_grid,
     ...
   )
@@ -191,7 +188,7 @@ rstar <- function(x, split = TRUE,
     for (j in seq_len(NROW(probs))) {
       vals <- rmultinom(nsimulations, 1, prob = probs[j, ])
       test <- apply(vals, 2, function(v) which(v == 1))
-      m_accuracy[j, ] <- ifelse(test == testing_data$.chain[j], 1, 0)
+      m_accuracy[j, ] <- ifelse(test == as.integer(testing_data$.chain[j]), 1, 0)
     }
     out <- colMeans(m_accuracy) * nchains
   } else {

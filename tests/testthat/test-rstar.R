@@ -52,6 +52,16 @@ test_that("rstar with uncertainty returns reasonable values", {
   expect_true(max(val) > 0.3 & min(val) < 10)
 })
 
+test_that("rstar works with ranger and uncertainty", {
+  skip_if_not_installed("caret")
+  skip_if_not_installed("ranger")
+  x <- example_draws()
+  val <- rstar(x, method = "ranger", uncertainty = TRUE, nsimulations = 10)
+  expect_length(val, 10)
+  expect_true(all(is.finite(val)))
+  expect_true(all(val > 0 & val < 10))
+})
+
 test_that("rstar accepts different classifiers", {
   skip_if_not_installed("caret")
   skip_if_not_installed("gbm")
