@@ -361,18 +361,19 @@ summarise_draws_helper <- function(x, funs, .args) {
   if ("variable" %in% the_names) {
     stop_no_call("Name 'variable' is reserved in 'summarise_draws'.")
   }
-  # Pre-allocate matrix to store output
-  out <- matrix(NA, nrow = length(variables_x), ncol = length(the_names))
+  # Pre-allocate list matrix to store output, so that each column keeps its type
+  out <- matrix(list(NA), nrow = length(variables_x), ncol = length(the_names))
   colnames(out) <- the_names
-  out[1, ] <- unlist(out_1)
+  out[1, ] <- ulapply(out_1, as.list, recursive = FALSE)
   # Do the computation for all remaining variables
   if (length(variables_x) > 1L) {
     for (v_ind in 2:length(variables_x)) {
       out_v <- create_summary_list(x, variables_x[v_ind], funs, .args)
-      out[v_ind, ] <- unlist(out_v)
+      out[v_ind, ] <- ulapply(out_v, as.list, recursive = FALSE)
     }
   }
   out <- tibble::as_tibble(out)
+  out[] <- lapply(out, unlist, use.names = FALSE)
   out$variable <- variables_x
   out <- move_to_start(out, "variable")
   class(out) <- class_draws_summary()

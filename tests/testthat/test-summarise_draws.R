@@ -21,6 +21,37 @@ test_that("summarise_draws works correctly", {
   expect_true(all(c("q5", "q95") %in% names(sum_x)))
 })
 
+test_that("summarise_draws keeps the type of each column", {
+  x <- example_draws()
+  ref <- summarise_draws(x, mean, quantile2)
+
+  # functions returning different types (#355)
+  sum_x <- summarise_draws(
+    x,
+    chr = function(x) "a",
+    lgl = function(x) TRUE,
+    int = length,
+    fct = function(x) factor("a"),
+    mean,
+    quantile2
+  )
+  expect_identical(sum_x$chr, rep("a", nvariables(x)))
+  expect_identical(sum_x$lgl, rep(TRUE, nvariables(x)))
+  expect_identical(sum_x$int, rep(ndraws(x), nvariables(x)))
+  expect_identical(sum_x$fct, factor(rep("a", nvariables(x))))
+  expect_identical(sum_x[names(ref)], ref)
+
+  # one function returning a list of different types
+  sum_x <- summarise_draws(x, function(x) list(mean = mean(x), chr = "a"))
+  expect_identical(sum_x$mean, ref$mean)
+  expect_identical(sum_x$chr, rep("a", nvariables(x)))
+
+  # unnamed vectors
+  sum_x <- summarise_draws(x, chr = function(x) "a", q = ~quantile2(.x, names = FALSE))
+  expect_identical(sum_x$q.1, ref$q5)
+  expect_identical(sum_x$q.2, ref$q95)
+})
+
 test_that("aliases of summarise_draws work", {
   x <- as_draws_array(example_draws())
   sum_x <- summarise_draws(x)
