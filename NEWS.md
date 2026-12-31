@@ -11,6 +11,8 @@
 for the global p-value by @florence-bockting in #489.
 * `entropy()` and `dissent()` return correct values in `summarise_draws()` with more
 than one chain by @florence-bockting in #494.
+* `summarise_draws()` no longer converts summary columns to a common type by
+@florence-bockting and @n-kall in #502.
 
 # posterior 1.8.1
 
