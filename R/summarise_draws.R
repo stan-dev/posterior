@@ -38,6 +38,10 @@
 #' and `default_mcse_measures()` return character vectors of names of the
 #' default measures.
 #'
+#' The function `brms_summary_measures()` returns a named list of functions for
+#' the four summary columns that are typical for \pkg{brms}: the mean, the
+#' standard deviation, and the two bounds of the 95% interval.
+#'
 #' @details
 #' The default summary functions used are the ones specified by
 #' `default_summary_measures()` and `default_convergence_measures()`:
@@ -75,6 +79,10 @@
 #' summarise_draws(x, default_summary_measures())
 #' summarise_draws(x, default_convergence_measures())
 #' summarise_draws(x, default_mcse_measures())
+#'
+#' # using brms_summary_measures()
+#' summarise_draws(x, brms_summary_measures())
+#' summarise_draws(x, brms_summary_measures(robust = TRUE, names = "brms"))
 #'
 #' # compute variance of variables
 #' summarise_draws(x, var = distributional::variance)
@@ -318,6 +326,35 @@ default_convergence_measures <- function() {
 #' @export
 default_mcse_measures <- function() {
   c("mcse_mean", "mcse_median", "mcse_sd", "mcse_quantile")
+}
+
+#' @rdname draws_summary
+#' @param robust (logical) Should the median and the median absolute deviation
+#'   be used instead of the mean and the standard deviation? Defaults to `FALSE`.
+#' @param names (string) The column names of the summaries: `"posterior"` (the
+#'   default) gives `mean`, `sd`, `q2.5`, and `q97.5` (or `median` and `mad` if
+#'   `robust = TRUE`), and `"brms"` gives `Estimate`, `Est.Error`, `Q2.5`, and
+#'   `Q97.5`.
+#' @export
+brms_summary_measures <- function(robust = FALSE, names = c("posterior", "brms")) {
+  robust <- as_one_logical(robust)
+  names <- match.arg(names)
+  if (robust) {
+    out <- list(median = stats::median, mad = stats::mad)
+  } else {
+    out <- list(mean = base::mean, sd = stats::sd)
+  }
+  if (names == "posterior") {
+    out$quantile2 <- function(x, ...) quantile2(x, probs = c(0.025, 0.975), ...)
+  } else {
+    names(out) <- c("Estimate", "Est.Error")
+    out$quantile2 <- function(x, ...) {
+      q <- quantile2(x, probs = c(0.025, 0.975), ...)
+      names(q) <- c("Q2.5", "Q97.5")
+      q
+    }
+  }
+  out
 }
 
 class_draws_summary <- function() {

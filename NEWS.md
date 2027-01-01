@@ -1,5 +1,11 @@
 # posterior (development version)
 
+### Enhancements
+
+* New helper `brms_summary_measures()` for the mean, standard deviation, and
+95% interval (or the median and MAD with `robust = TRUE`) in `summarise_draws()`,
+with the column names of posterior or of brms, by @soujasK in #PRNUM.
+
 ### Documentation
 
 * Document parallel computation options for `rstar()` by @aabhanshisharma18-oct in #500.
