@@ -4,7 +4,7 @@
 
 * New helper `brms_summary_measures()` for the mean, standard deviation, and
 95% interval (or the median and MAD with `robust = TRUE`) in `summarise_draws()`,
-with the column names of posterior or of brms, by @soujasK in #PRNUM.
+with the column names of posterior or of brms, by @soujasK in #503.
 
 ### Documentation
 
