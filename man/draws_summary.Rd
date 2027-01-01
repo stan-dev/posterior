@@ -11,6 +11,7 @@
 \alias{default_summary_measures}
 \alias{default_convergence_measures}
 \alias{default_mcse_measures}
+\alias{brms_summary_measures}
 \title{Summaries of \code{draws} objects}
 \usage{
 summarise_draws(.x, ...)
@@ -36,6 +37,8 @@ default_summary_measures()
 default_convergence_measures()
 
 default_mcse_measures()
+
+brms_summary_measures(robust = FALSE, names = c("posterior", "brms"))
 }
 \arguments{
 \item{.x, object}{(draws) A \code{draws} object or one coercible to a \code{draws} object.}
@@ -61,6 +64,14 @@ Parallel computation needs more memory than computation on one core,
 and the memory use grows with the number of cores. It can be several
 times the size of \code{.x}. To check, compare \code{object.size(.x)} with the
 available memory, for example \code{ps::ps_system_memory()$avail}.}
+
+\item{robust}{(logical) Should the median and the median absolute deviation
+be used instead of the mean and the standard deviation? Defaults to \code{FALSE}.}
+
+\item{names}{(string) The column names of the summaries: \code{"posterior"} (the
+default) gives \code{mean}, \code{sd}, \code{q2.5}, and \code{q97.5} (or \code{median} and \code{mad} if
+\code{robust = TRUE}), and \code{"brms"} gives \code{Estimate}, \code{Est.Error}, \code{Q2.5}, and
+\code{Q97.5}.}
 }
 \value{
 The \code{summarise_draws()} methods return a \link[tibble:tibble]{tibble} data frame.
@@ -70,6 +81,10 @@ columns contain summary statistics and diagnostics.
 The functions \code{default_summary_measures()}, \code{default_convergence_measures()},
 and \code{default_mcse_measures()} return character vectors of names of the
 default measures.
+
+The function \code{brms_summary_measures()} returns a named list of functions for
+the four summary columns that are typical for \pkg{brms}: the mean, the
+standard deviation, and the two bounds of the 95\% interval.
 }
 \description{
 The \code{summarise_draws()} (and \code{summarize_draws()}) methods provide a quick way
@@ -117,6 +132,10 @@ summarise_draws(x, ~quantile(.x, probs = c(0.4, 0.6)))
 summarise_draws(x, default_summary_measures())
 summarise_draws(x, default_convergence_measures())
 summarise_draws(x, default_mcse_measures())
+
+# using brms_summary_measures()
+summarise_draws(x, brms_summary_measures())
+summarise_draws(x, brms_summary_measures(robust = TRUE, names = "brms"))
 
 # compute variance of variables
 summarise_draws(x, var = distributional::variance)

@@ -150,3 +150,36 @@ test_that("printing a draws_summary keeps column formats set by the user", {
   x$rhat <- tibble::num(x$rhat, digits = 3)
   expect_snapshot(print(x))
 })
+
+test_that("brms_summary_measures works correctly", {
+  x <- example_draws()
+  mu <- as.vector(extract_variable_matrix(x, "mu"))
+
+  sum_x <- summarise_draws(x, brms_summary_measures())
+  expect_named(sum_x, c("variable", "mean", "sd", "q2.5", "q97.5"))
+  expect_equal(as.numeric(sum_x$mean[1]), mean(mu))
+  expect_equal(as.numeric(sum_x$sd[1]), sd(mu))
+  expect_equal(as.numeric(sum_x$q2.5[1]), quantile(mu, 0.025, names = FALSE))
+  expect_equal(as.numeric(sum_x$q97.5[1]), quantile(mu, 0.975, names = FALSE))
+
+  sum_x <- summarise_draws(x, brms_summary_measures(robust = TRUE))
+  expect_named(sum_x, c("variable", "median", "mad", "q2.5", "q97.5"))
+  expect_equal(as.numeric(sum_x$median[1]), median(mu))
+  expect_equal(as.numeric(sum_x$mad[1]), mad(mu))
+
+  sum_x <- summarise_draws(x, brms_summary_measures(names = "brms"))
+  expect_named(sum_x, c("variable", "Estimate", "Est.Error", "Q2.5", "Q97.5"))
+  expect_equal(as.numeric(sum_x$Estimate[1]), mean(mu))
+  expect_equal(as.numeric(sum_x$Q97.5[1]), quantile(mu, 0.975, names = FALSE))
+
+  sum_x <- summarise_draws(x, brms_summary_measures(robust = TRUE, names = "brms"))
+  expect_named(sum_x, c("variable", "Estimate", "Est.Error", "Q2.5", "Q97.5"))
+  expect_equal(as.numeric(sum_x$Estimate[1]), median(mu))
+  expect_equal(as.numeric(sum_x$Est.Error[1]), mad(mu))
+
+  # can be combined with other measures
+  sum_x <- summarise_draws(x, brms_summary_measures(), default_convergence_measures())
+  expect_true(all(c("mean", "q2.5", "rhat") %in% names(sum_x)))
+
+  expect_error(brms_summary_measures(names = "rstan"), "should be one of")
+})
